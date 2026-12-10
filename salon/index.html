@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="bs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S&amp;L Salon</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2a2526">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="S&amp;L Salon">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="claude:search" content="Aplikacija za rezervisanje termina u beauty salonu: tamni bočni meni sa animiranom zlatnom WebGL pozadinom, sedmični i dnevni kalendar termina, mali mjesečni kalendar, filteri po radnici, statusu i grupi usluga, zakazivanje sa slikama usluga, klijentice i cjenovnik. Salon booking calendar, appointment scheduler.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* VOICE radni alat salona, elegantan
+   IDEA salonska knjiga termina: tamna korica sa zlatom, bijele stranice sedmice
+   PICTURE sedmični kalendar; zlatna svila (WebGL) iza loga u meniju
+   COLOUR ugljen #2a2526, zlato #c9a24d, bijelo; boje grupa usluga
+   TYPE Bodoni Moda + Figtree
+   LAYOUT meni lijevo, alatna traka, mini kalendar i filteri, sedmica; telefon: meni u ladici, dan */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191516);--pan:light-dark(#f6f4f2,#221d1e);--ink:light-dark(#231d1e,#f3ece8);--mut:light-dark(#6e6264,#b3a6a2);--line:light-dark(#e7e1dd,#3a3233);--soft:light-dark(#faf6ee,#2a2324);--gold:#c9a24d;--gd:light-dark(#8a6a1f,#e0bd6c);--side:#2a2526;--bad:light-dark(#b42318,#ff9d90)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--pan);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:26px}h2{font-size:20px}h3{font-size:17px;margin:24px 0 10px}
+p{margin:6px 0}.mut{color:var(--mut);font-size:15px}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 14px}
+button{cursor:pointer;font-weight:600}input,select{width:100%;border-color:color-mix(in srgb,var(--mut) 55%,var(--bg))}
+button:hover{border-color:var(--gold)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gold,.pri{background:var(--gold);border-color:var(--gold);color:#231a08}
+[aria-pressed=true]{background:var(--side);color:#fff;border-color:var(--side)}
+button:disabled{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100%}
+aside{background:var(--side);color:#f3ece8;position:sticky;top:0;height:100vh;height:100svh;overflow-y:auto;display:flex;flex-direction:column;z-index:20}
+.brand{position:relative;height:220px;display:grid;place-items:center;align-content:center;gap:12px;overflow:hidden;flex:none}
+.brand canvas{position:absolute;inset:0;width:100%;height:100%}
+.brand img{position:relative;width:104px;height:104px;border-radius:50%;box-shadow:0 0 0 2px var(--gold),0 8px 24px #0008}
+.brand b{position:relative;font:600 21px/1.1 "Bodoni Moda",Didot,serif;color:#fff;text-shadow:0 1px 8px #000a}
+#nav{display:grid;gap:4px;padding:14px 10px}
+#nav button{display:flex;align-items:center;gap:14px;background:none;border:0;color:#e9e0dc;text-align:left;padding:10px 14px}
+#nav button:hover{background:#ffffff14}#nav button[aria-pressed=true]{background:#ffffff1f;color:#fff;box-shadow:inset 3px 0 var(--gold)}
+#nav svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.info{margin-top:auto;padding:16px 20px 22px;border-top:1px solid #ffffff1f;font-size:14px;color:#cbbfba}.info p{margin:3px 0}.info a{color:#fff}
+.top{display:none}
+#scrim{display:none}
+@media(max-width:999px){.app{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;left:0;top:0;width:272px;max-width:86vw;transform:translateX(-100%);transition:transform .25s}
+ aside.open{transform:none;box-shadow:0 0 40px #0009}
+ #scrim.on{display:block;position:fixed;inset:0;background:#0007;z-index:15;border:0;border-radius:0}
+ .top{display:flex;align-items:center;gap:12px;background:var(--side);color:#fff;padding:6px max(3vw,10px);position:sticky;top:0;z-index:10}
+ .top button{background:none;border:0;color:#fff;padding:8px}.top svg{width:24px;height:24px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+ .top img{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1px var(--gold)}.top b{font:600 18px "Bodoni Moda",serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top a{color:#fff;white-space:nowrap;font-size:15px}}
+#msg{background:var(--soft);border-bottom:1px solid var(--line);padding:10px max(3vw,16px)}
+.pane{padding:18px max(2vw,16px) 40px}
+</style>
+<style>
+#login{position:fixed;inset:0;z-index:50;background:#1a1617;display:grid;place-items:center;padding:20px}
+#login form{width:min(380px,100%);display:grid;gap:14px;color:#f3ece8}
+#login img{width:110px;height:110px;border-radius:50%;justify-self:center;box-shadow:0 0 0 2px var(--gold)}
+#login h1{text-align:center;font:600 26px "Bodoni Moda",serif;color:#fff}
+#login label{font-weight:600;font-size:15px}#login input{margin-top:6px;background:#241f20;color:#fff;border-color:#4a4142}
+#login .err{color:#ff9d90}
+.ev.ceka{background-image:repeating-linear-gradient(45deg,transparent 0 6px,#0000002e 6px 12px)!important;outline:2px dashed var(--gold);outline-offset:-2px}
+.zah{background:var(--soft);border:1px solid var(--gold);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.zah h2{font-size:18px;margin-bottom:6px}#zah button{display:flex;width:100%;justify-content:space-between;gap:10px;background:var(--bg);margin-top:6px;text-align:left;font-weight:400}
+.zah b{font-weight:600}
+.bdg{background:var(--gold);color:#231a08;border-radius:999px;font-size:13px;padding:1px 8px;margin-left:auto}
+#obv{margin:0 10px 10px;background:none;color:#e9dcc6;border-color:#ffffff33;font-size:15px}
+</style>
+<div id="login" hidden><form id="lf" novalidate><img src="../img/logo-velik.jpg" alt=""><h1>S&amp;L Salon</h1>
+<label>E-mail<input id="le" type="email" autocomplete="username" required></label>
+<label>Šifra<input id="lp" type="password" autocomplete="current-password" required></label>
+<p class="err" id="lerr" role="alert"></p><button class="gold" id="lb">Prijava</button></form></div>
+<div class="app">
+<button id="scrim" aria-label="Zatvori meni"></button>
+<aside id="side">
+ <div class="brand"><canvas id="silk" aria-hidden="true"></canvas><img src="../img/logo.jpg" alt="Logo Beauty Salon S&amp;L"><b id="nm">Beauty Salon S&amp;L</b></div>
+ <nav id="nav">
+  <button data-v="kal" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Termini<span class="bdg" id="nbd" hidden></span></button>
+  <button data-v="rez"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>Novi termin</button>
+  <button data-v="kli"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>Klijentice</button>
+  <button data-v="pod"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg>Podešavanja</button>
+ </nav>
+ <button id="obv">🔔 Uključi obavijesti</button><button id="odj" style="margin:0 10px 10px;background:none;color:#cbbfba;border-color:#ffffff22;font-size:15px">Odjava</button>
+ <div class="info"><p id="ia">Maršala Tita 60, Mostar, Hercegovačko-neretvanski kanton</p><p>Telefon: <a id="itl" href="tel:063115505">063 115 505</a></p><p>ID broj: <span id="iid">432924107006</span></p><p>PDV je uključen u cijene.</p></div>
+</aside>
+<div class="main">
+<div class="top"><button id="mn" aria-label="Otvori meni"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><img src="../img/logo.jpg" alt=""><b id="tnm">Beauty Salon S&amp;L</b><a id="ttl" href="tel:063115505">063 115 505</a></div>
+<div id="msg" role="status">Učitavam termine…</div>
+
+<style>
+.tool{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px 12px 0 0;padding:12px 16px}
+.tool h1{font-size:22px;padding-right:12px;border-right:1px solid var(--line)}.tool h2{font-size:19px;white-space:nowrap}.grow{flex:1}
+.ic{width:44px;padding:0;font-size:22px;line-height:1}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
+.kw{display:grid;grid-template-columns:268px minmax(0,1fr);background:var(--bg);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px}
+.lp{padding:16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.lp label{font-size:14px;color:var(--mut);font-weight:600;display:block}.lp select{margin-top:4px;color:var(--ink)}
+.mh{display:flex;align-items:center;justify-content:space-between}.mh b{text-transform:none}
+.mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:14px}
+.mg span{color:var(--mut);padding:4px 0}
+.mg button{min-height:34px;padding:0;border:0;border-radius:50%;background:none;font-weight:600;position:relative;aspect-ratio:1;max-width:36px;margin:1px auto;width:100%}
+.mg button.o{color:var(--mut);font-weight:400}.mg button.wk{background:var(--soft)}.mg button.td{box-shadow:inset 0 0 0 1.5px var(--gold)}.mg button.sel{background:var(--gold);color:#231a08}
+.mg button.dt::after{content:"";position:absolute;bottom:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gd)}
+.ghost{background:none;border-color:var(--gold);color:var(--gd)}
+.cw{padding:0 0 8px;overflow:hidden}
+.cal{display:grid;position:relative}
+.cal .h{padding:8px 4px;text-align:center;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2;font-weight:600;overflow-wrap:anywhere}
+.cal button.h{border:0;border-radius:0;border-bottom:1px solid var(--line);display:grid;justify-items:center;gap:2px;min-height:0}
+.h small{font-size:13px;color:var(--mut);font-weight:600}.h i{font-style:normal;font-size:18px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%}
+.h.tdy small{color:var(--gd)}.h.tdy i{background:var(--gold);color:#231a08}
+.ax,.col{position:relative}.ax span{position:absolute;right:8px;font-size:13px;color:var(--mut);transform:translateY(-50%);font-variant-numeric:tabular-nums}
+.col{border-left:1px solid var(--line);cursor:pointer}
+.ev{position:absolute;min-height:0;padding:2px 6px;border:0;border-radius:5px;color:#fff;text-align:left;overflow:hidden;line-height:1.25;font-size:13px;font-weight:400;box-shadow:0 0 0 1px var(--bg)}
+.ev b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}.ev span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ev.x{opacity:.45;text-decoration:line-through}.ev.ok{box-shadow:inset 3px 0 var(--gold),0 0 0 1px var(--bg)}
+.now{position:absolute;left:0;right:0;height:2px;background:var(--gold);pointer-events:none;z-index:1}.now::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+@media(max-width:1250px){.tool h1{display:none}.kw{grid-template-columns:minmax(0,1fr)}.lp{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end}.lp .mini{grid-row:span 2}}
+@media(max-width:600px){.kw{display:flex;flex-direction:column}.lp{order:2;border-bottom:0;border-top:1px solid var(--line)}.pane{padding:12px 10px 30px}.tool{padding:10px}.tool h1{display:none}.tool h2{order:-1;width:100%;font-size:18px}.lp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lp .mini{grid-column:1/-1;grid-row:auto}.ev{padding:2px 3px}.h i{width:30px;height:30px;font-size:15px}}
+</style>
+<main>
+<section id="kal" class="pane">
+ <div class="zah" id="zah" hidden></div>
+ <div class="tool"><h1>Termini</h1><button id="td">Danas</button><button class="ic" id="pw" aria-label="Nazad">‹</button><button class="ic" id="nw" aria-label="Naprijed">›</button><h2 id="dt"></h2><span class="grow"></span><div class="seg" id="seg"><button data-m="d">Dan</button><button data-m="w">Sedmica</button></div><button class="gold" id="add">Novi termin</button></div>
+ <div class="kw">
+  <div class="lp">
+   <div class="mini"><div class="mh"><button class="ic" id="mp" aria-label="Prethodni mjesec" style="border:0">‹</button><b id="mt"></b><button class="ic" id="mx" aria-label="Sljedeći mjesec" style="border:0">›</button></div><div class="mg" id="mg"></div></div>
+   <label>Radnica<select id="frw"></select></label>
+   <label>Status<select id="fst"><option value="">Svi aktivni</option><option value="ceka">Čeka potvrdu</option><option value="zakazano">Zakazano</option><option value="dosla">Došla</option><option value="nije">Nije došla</option><option value="otkazano">Otkazano</option><option value="odbijeno">Odbijeno</option></select></label>
+   <label>Grupa usluga<select id="fgr"></select></label>
+   <button class="ghost" id="fx">Isključi filtere</button>
+   <p class="mut" id="sum" style="margin:0"></p>
+  </div>
+  <div class="cw"><div class="cal" id="cal"></div><p class="mut" style="padding:8px 12px 0;margin:0">Dodirnite prazno mjesto da zakažete, ili termin da ga otvorite.</p></div>
+ </div>
+</section>
+
+<style>
+.form{max-width:720px;margin:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px clamp(16px,3vw,30px) 28px}
+.sv{display:grid;gap:8px}
+.sv button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;text-align:left;align-items:center}
+.sv i{width:22px;height:30px;border-radius:11px 11px 5px 5px;border:1px solid #fff8}.sv em{font-style:normal;font-weight:400;white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0}
+.days button{padding:6px 2px;line-height:1.25}.days small{display:block;font-weight:400;font-size:13px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}.slots button{padding:8px 4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.form label{font-weight:600;display:block}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.err{color:var(--bad);font-weight:600}
+.gp{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-areas:"p q" "p g";gap:10px 18px;align-items:center;margin-bottom:14px}.gq{display:contents}#sq{grid-area:q;align-self:end}#sg{grid-area:g;align-self:start}.pic{grid-area:p;position:relative;width:132px;height:132px}
+.pic canvas,.pic img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}.pic img{object-fit:cover;box-shadow:0 0 0 3px var(--gold)}
+#sg button{display:inline-flex;gap:8px;align-items:center;padding:6px 12px 6px 6px}#sg img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}.cl span{overflow-wrap:anywhere}.cl .r{text-align:right;white-space:nowrap}
+.set{display:grid;gap:8px;align-items:center;margin-bottom:8px}
+.s3{grid-template-columns:minmax(0,1fr) 76px 76px 44px}.s2{grid-template-columns:minmax(0,1fr) 44px}.s4{grid-template-columns:minmax(80px,1fr) auto minmax(0,120px) minmax(0,120px)}
+.set button{padding:0}.set input{padding-inline:8px}.s4 input[type=checkbox]{width:24px;min-height:24px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);width:min(460px,calc(100vw - 32px));padding:22px}dialog::backdrop{background:#1a1415b0}
+dialog h2{font:600 26px/1.1 "Bodoni Moda",serif}
+@media(max-width:600px){.gp{grid-template-columns:84px minmax(0,1fr);grid-template-areas:"p q" "g g";gap:12px}.pic{width:84px;height:84px}#sq{align-self:center}#sg{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#sg button{flex:none}.days{gap:3px}}
+</style>
+<section id="rez" class="pane" hidden><div class="form">
+ <h1 id="rt">Zakažite termin</h1>
+ <h3>Usluga</h3><p class="mut" style="margin-top:-4px">Cijene su u KM, PDV je uključen.</p>
+ <div class="gp" id="sp"><div class="pic"><canvas id="gl" aria-hidden="true"></canvas><img id="pf" alt="" hidden></div><div class="gq"><input id="sq" type="search" placeholder="Pretraži usluge" aria-label="Pretraži usluge"><div class="row" id="sg" style="gap:8px"></div></div></div>
+ <div class="sv" id="sv"></div>
+ <h3>Kod koga</h3><div class="row" id="rw"></div>
+ <h3>Dan</h3><div class="row"><button class="ic" id="pw2" aria-label="Prethodna sedmica">‹</button><span id="wl" class="mut"></span><button class="ic" id="nw2" aria-label="Sljedeća sedmica">›</button></div><div class="days" id="rd"></div>
+ <h3>Slobodno vrijeme</h3><div class="slots" id="sl"></div>
+ <h3>Podaci klijentice</h3><form id="f"><div class="two"><label>Ime i prezime<input id="fi" autocomplete="off" maxlength="80"></label><label>Telefon<input id="ft" type="tel" autocomplete="off" maxlength="30"></label></div><label style="margin-top:12px">Napomena<input id="fn" autocomplete="off" maxlength="200"></label>
+ <p class="err" id="fe" role="alert"></p><button class="pri" id="fs" style="width:100%">Potvrdi termin</button></form>
+</div></section>
+<section id="kli" class="pane" hidden><div class="form"><h1>Klijentice</h1><label style="margin:16px 0">Pretraga<input id="q" type="search" placeholder="Ime ili telefon"></label><div id="kl"></div></div></section>
+<section id="pod" class="pane" hidden><div class="form"><h1>Podešavanja</h1>
+ <label style="margin-top:16px">Naziv salona<input id="pn" maxlength="50"></label><div class="two" style="margin-top:12px"><label>Adresa<input id="pa" maxlength="120"></label><label>Telefon<input id="pt" maxlength="30"></label></div><label style="margin-top:12px">ID broj<input id="pi" maxlength="20"></label>
+ <h3>Usluge</h3><p class="mut">Naziv, trajanje u minutama, cijena u KM</p><div id="pu"></div><div class="row"><select id="ak" aria-label="Grupa" style="width:auto;max-width:100%"></select><button id="au">Dodaj uslugu</button></div>
+ <h3>Radnice</h3><div id="pr"></div><button id="ar">Dodaj radnicu</button>
+ <h3>Radno vrijeme</h3><div id="ph"></div>
+ <p class="err" id="pe" role="alert"></p><button class="pri" id="ps">Sačuvaj podešavanja</button>
+</div></section>
+</main></div></div>
+<dialog id="dlg"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/dist/umd/supabase.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BO=['#b3123f','#7a3e9d','#b8400b','#0f766e','#475569','#9a5b00','#1d4f91','#a01a7d'];
+const DN=['Nedjelja','Ponedjeljak','Utorak','Srijeda','Četvrtak','Petak','Subota'],DS=['Ned','Pon','Uto','Sri','Čet','Pet','Sub'];
+const MJ=['januar','februar','mart','april','maj','juni','juli','august','septembar','oktobar','novembar','decembar'];
+let S={naziv:'Beauty Salon S&L',adresa:'Maršala Tita 60, Mostar, Hercegovačko-neretvanski kanton',tel:'063 115 505',idb:'432924107006',usluge:[['Manikir',45,25],['Gel lak',75,35],['Pedikir',60,40],['Šminkanje',60,60]].map(a=>({n:a[0],m:a[1],c:a[2]})),radnice:['Amina','Lejla','Selma'],sati:[null,[540,1140],[540,1140],[540,1140],[540,1140],[540,1140],[540,900]]};
+let T=[],view='kal',ready=false,mode=innerWidth<700?'d':'w',F={w:'',s:'',g:''};
+const p2=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),par=k=>{const a=String(k).split('-');return new Date(+a[0],a[1]-1,+a[2])},plus=(k,n)=>{const d=par(k);d.setDate(d.getDate()+n);return key(d)};
+const hm=m=>p2(Math.floor(m/60))+':'+p2(m%60),mh=s=>{const a=s.split(':');return +a[0]*60+ +a[1]},today=()=>key(new Date()),nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const monday=k=>plus(k,-((par(k).getDay()+6)%7)),dl=k=>{const d=par(k);return DN[d.getDay()]+', '+d.getDate()+'. '+MJ[d.getMonth()]},sd=k=>{const d=par(k);return d.getDate()+'. '+(d.getMonth()+1)+'.'},km=n=>n+' KM';
+let day=today(),mon=day.slice(0,8)+'01',R={u:null,w:'',d:today(),t:null,id:null},G='';
+const exp=x=>x.stanje==='ceka'&&Date.now()-Date.parse(x.created_at||0)>864e5,live=()=>T.filter(x=>['zakazano','dosla','nije'].includes(x.stanje)||(x.stanje==='ceka'&&!exp(x))),ceka=()=>T.filter(x=>x.stanje==='ceka'&&!exp(x)).sort((a,b)=>(a.created_at||'').localeCompare(b.created_at||''));
+const msg=t=>{$('msg').hidden=!t;$('msg').textContent=t||''};
+const gr=u=>u?.k||'Ostalo',grupe=L=>[...new Set(L.map(gr))],svc=x=>S.usluge.find(u=>u.n===x.u),boj=u=>{const i=u?grupe(S.usluge).indexOf(gr(u)):-1;return BO[i<0?4:i%BO.length]},nrm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const IM={'Šminkanje':'smink','Manikura i nokti':'nokti','Pedikura':'nokti','Obrve i trepavice':'obrve','Čišćenje lica':'lice','Hydrafacial':'hydra','Pletenice':'pletenice'},src=k=>'../img/'+(IM[k]||'logo')+'.jpg';
+const free=(w,k,t,m,id)=>!live().some(x=>x.id!==id&&x.w===w&&x.d===k&&t<x.t+x.m&&x.t<t+m);
+function slots(k){const u=R.u,h=S.sati[par(k).getDay()];if(!u||!h||k<today())return[];
+ const o=[];for(let t=h[0];t+u.m<=h[1];t+=15){if(k===today()&&t<=nowM())continue;const w=(R.w?[R.w]:S.radnice).find(w=>free(w,k,t,u.m,R.id));if(w)o.push({t,w})}return o}
+const fl=x=>(!F.w||x.w===F.w)&&(F.s?x.stanje===F.s&&!exp(x):!['otkazano','odbijeno'].includes(x.stanje)&&!exp(x))&&(!F.g||gr(svc(x)||{k:'Ostalo'})===F.g);
+
+function lay(L){L=L.map(x=>({...x})).sort((a,b)=>a.t-b.t||b.m-a.m);let cl=[],end=-1;
+ const flush=()=>{const c=[];cl.forEach(x=>{let i=c.findIndex(e=>e<=x.t);if(i<0){i=c.length;c.push(0)}c[i]=x.t+x.m;x.c=i});cl.forEach(x=>x.n=c.length);cl=[]};
+ L.forEach(x=>{if(cl.length&&x.t>=end){flush();end=-1}cl.push(x);end=Math.max(end,x.t+x.m)});flush();return L}
+const evH=(x,a,Z)=>{const h=x.m*Z-2,u=svc(x);return `<button class="ev ${x.stanje==='nije'?'x':''} ${x.stanje==='dosla'?'ok':''} ${x.stanje==='ceka'?'ceka':''}" data-id="${esc(x.id)}" title="${esc(x.ime+', '+hm(x.t)+'–'+hm(x.t+x.m)+', '+x.u)}" style="top:${(x.t-a)*Z+1}px;height:${h}px;left:calc(${x.c/x.n*100}% + 2px);width:calc(${100/x.n}% - 4px);background:${boj(u)}"><b>${x.stanje==='dosla'?'✓ ':x.stanje==='ceka'?'⏳ ':''}${esc(x.ime)}</b>${h>=34?`<span>${hm(x.t)} – ${hm(x.t+x.m)}</span>`:''}${h>=52?`<span>${esc(x.u)}</span>`:''}</button>`};
+function kal(){
+ const m0=monday(day),ks=mode==='w'?[0,1,2,3,4,5,6].map(i=>plus(m0,i)):[day],y=par(day).getFullYear();
+ const a0=par(ks[0]),a1=par(ks[ks.length-1]);
+ $('dt').textContent=mode==='d'?dl(day)+' '+y+'.':a0.getMonth()===a1.getMonth()?`${a0.getDate()}. – ${a1.getDate()}. ${MJ[a1.getMonth()]} ${a1.getFullYear()}.`:`${a0.getDate()}. ${MJ[a0.getMonth()]} – ${a1.getDate()}. ${MJ[a1.getMonth()]} ${a1.getFullYear()}.`;
+ document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+ const L=T.filter(x=>ks.includes(x.d)&&fl(x)),A=L.filter(x=>x.stanje!=='otkazano'&&x.stanje!=='nije');
+ $('sum').textContent=A.length+(A.length===1?' termin, ':' termina, ')+km(A.reduce((s,x)=>s+x.c,0))+' očekivano '+(mode==='w'?'ove sedmice':'ovaj dan')+'.';
+ let a=1e4,b=0;ks.forEach(k=>{const h=S.sati[par(k).getDay()];if(h){a=Math.min(a,h[0]);b=Math.max(b,h[1])}});if(b===0){a=540;b=1020}
+ L.forEach(x=>{a=Math.min(a,x.t);b=Math.max(b,x.t+x.m)});a=Math.floor(a/60)*60;b=Math.ceil(b/60)*60;
+ const Z=mode==='w'?0.95:1.4,H=(b-a)*Z,c=$('cal');
+ const cols=mode==='w'?ks.map(k=>({k,w:'',L:L.filter(x=>x.d===k),off:!S.sati[par(k).getDay()]})):(()=>{const W=F.w?[F.w]:[...new Set([...S.radnice,...L.map(x=>x.w)])];return W.map(w=>({k:day,w,L:L.filter(x=>x.w===w),off:!S.sati[par(day).getDay()]}))})();
+ c.style.gridTemplateColumns=`52px repeat(${cols.length},minmax(0,1fr))`;
+ let ax='';for(let t=a+60;t<b;t+=60)ax+=`<span style="top:${(t-a)*Z}px">${hm(t)}</span>`;
+ const lines=`background-image:repeating-linear-gradient(var(--line) 0 1px,transparent 1px ${60*Z}px)`,hatch=',repeating-linear-gradient(45deg,transparent 0 8px,color-mix(in srgb,var(--line) 70%,transparent) 8px 9px)';
+ c.innerHTML='<div class="h" style="border-bottom:1px solid var(--line)"></div>'+cols.map(o=>{if(mode==='w'){const d=par(o.k);return `<button class="h ${o.k===today()?'tdy':''}" data-k="${o.k}" aria-label="${dl(o.k)}"><small>${DS[d.getDay()]}</small><i>${d.getDate()}.</i></button>`}return `<div class="h" style="border-left:1px solid var(--line)">${esc(o.w)}</div>`}).join('')+
+  `<div class="ax" style="height:${H}px">${ax}</div>`+cols.map(o=>`<div class="col ${o.off?'off':''}" data-k="${o.k}" data-w="${esc(o.w)}" data-a="${a}" style="${lines}${o.off?hatch:''}">`+lay(o.L).map(x=>evH(x,a,Z)).join('')+(o.k===today()&&nowM()>a&&nowM()<b?`<div class="now" style="top:${(nowM()-a)*Z}px"></div>`:'')+'</div>').join('');
+ mini()}
+function mini(){const m=par(mon),y=m.getFullYear(),mo=m.getMonth();$('mt').textContent=MJ[mo][0].toUpperCase()+MJ[mo].slice(1)+' '+y+'.';
+ const st=monday(mon),wk=monday(day),has=new Set(live().map(x=>x.d));let h=['Po','Ut','Sr','Če','Pe','Su','Ne'].map(d=>`<span>${d}</span>`).join('');
+ for(let i=0;i<42;i++){const k=plus(st,i),d=par(k);if(i===35&&d.getMonth()!==mo)break;
+  const cls=[d.getMonth()!==mo?'o':'',k===today()?'td':'',k===day?'sel':'',mode==='w'&&k>=wk&&k<=plus(wk,6)&&k!==day?'wk':'',has.has(k)?'dt':''].join(' ');
+  h+=`<button class="${cls}" data-k="${k}" aria-label="${dl(k)}">${d.getDate()}</button>`}
+ $('mg').innerHTML=h}
+function filt(){const o=(id,L,lab)=>{const v=$(id).value;$(id).innerHTML=`<option value="">${lab}</option>`+L.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')};o('frw',S.radnice,'Sve radnice');o('fgr',grupe(S.usluge),'Sve grupe')}
+
+const pic=(()=>{const cv=$('gl'),fb=$('pf'),fall=k=>{cv.hidden=true;fb.hidden=false;fb.src=src(k)};let gl=null;try{gl=cv.getContext('webgl')}catch(_){}
+ const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);return o};let pr=null;
+ if(gl){pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 q;varying vec2 v;void main(){v=q*.5+.5;gl_Position=vec4(q,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec2 v;uniform sampler2D a,b;uniform float p;
+  void main(){vec2 c=v-.5;float d=length(c),e=sin(p*3.14159);vec2 u=v+normalize(c+1e-4)*sin(d*30.-p*14.)*.03*e;
+  vec4 col=mix(texture2D(a,u),texture2D(b,u),smoothstep(d,d+.2,p*1.25));
+  float ring=smoothstep(.462,.47,d),ang=atan(c.y,c.x);vec3 gold=vec3(.79,.64,.30)+vec3(.35,.3,.2)*pow(max(0.,sin(ang-p*6.283)),12.)*e;
+  col.rgb=mix(col.rgb,gold,ring);float al=1.-smoothstep(.492,.5,d);gl_FragColor=vec4(col.rgb*al,al);}`));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))gl=null}
+ if(!gl)return fall;
+ gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const ql=gl.getAttribLocation(pr,'q');gl.enableVertexAttribArray(ql);gl.vertexAttribPointer(ql,2,gl.FLOAT,false,0,0);
+ gl.uniform1i(gl.getUniformLocation(pr,'a'),0);gl.uniform1i(gl.getUniformLocation(pr,'b'),1);const up=gl.getUniformLocation(pr,'p');
+ const tx={},load=k=>tx[k]||(tx[k]=new Promise(ok=>{const i=new Image();i.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);for(const n of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,n,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);ok(t)};i.onerror=()=>ok(null);i.src=src(k)}));
+ const RM=matchMedia('(prefers-reduced-motion: reduce)');let A=null,B=null,cur=null,t0=0,raf=0,p=1;
+ const paint=()=>{const z=Math.round(cv.clientWidth*(devicePixelRatio||1));if(!z)return;if(cv.width!==z)cv.width=cv.height=z;gl.viewport(0,0,z,z);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,A);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,B);gl.uniform1f(up,p);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+ const step=n=>{p=RM.matches?1:Math.min(1,(n-t0)/950);paint();if(p<1)raf=requestAnimationFrame(step);else A=B};
+ const picRO=new ResizeObserver(()=>{if(B)paint()});picRO.observe(cv);
+ return async k=>{if(k===cur)return;cur=k;const t=await load(k);if(cur!==k)return;if(!t)return fall(k);if(B&&p<1)A=B;B=t;if(!A)A=t;t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(step)}})();
+
+(()=>{const cv=$('silk');let gl=null;try{gl=cv.getContext('webgl',{antialias:false})}catch(_){}if(!gl)return;
+ const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);return o},pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 q;void main(){gl_Position=vec4(q,0.,1.);}'));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision mediump float;uniform vec2 r;uniform float t;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+ float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+ void main(){vec2 uv=gl_FragCoord.xy/r.y;float q=fbm(uv*1.6+vec2(t*.04,-t*.02));float w=fbm(uv*2.4+q*2.2+vec2(0.,t*.05));
+  float s=pow(sin((uv.x*.8+uv.y+w*1.7)*6.-t*.35)*.5+.5,7.);
+  vec3 base=vec3(.15,.13,.13),gold=vec3(.79,.63,.30);
+  vec3 c=mix(base*.8,base*1.5+gold*.12,w)+gold*s*(.25+.6*w);
+  float vg=smoothstep(1.2,.2,length(gl_FragCoord.xy/r-vec2(.5,.55))*1.6);c*=.55+.45*vg;
+  gl_FragColor=vec4(c,1.);}`));
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const ql=gl.getAttribLocation(pr,'q');gl.enableVertexAttribArray(ql);gl.vertexAttribPointer(ql,2,gl.FLOAT,false,0,0);
+ const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),RM=matchMedia('(prefers-reduced-motion: reduce)');let vis=true,last=0,raf=0;
+ const paint=s=>{const w=Math.round(cv.clientWidth*.75),h=Math.round(cv.clientHeight*.75);if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);gl.uniform2f(ur,w,h);gl.uniform1f(ut,s);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+ const loop=n=>{raf=0;if(!vis||document.hidden||RM.matches)return paint(30);if(n-last>40){last=n;paint(n/1000+30)}raf=requestAnimationFrame(loop)};
+ const go=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+ const silkIO=new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()});silkIO.observe(cv);const silkRO=new ResizeObserver(()=>paint(last/1000+30));silkRO.observe(cv);
+ document.addEventListener('visibilitychange',go);RM.addEventListener?.('change',go);go()})();
+
+function strip(el,cur){const m=monday(cur);el.innerHTML=[0,1,2,3,4,5,6].map(i=>{const k=plus(m,i),d=par(k);return `<button data-k="${k}" aria-pressed="${k===cur}" aria-label="${dl(k)}"><small>${DS[d.getDay()]}</small>${d.getDate()}<small>${S.sati[d.getDay()]?'&nbsp;':'–'}</small></button>`}).join('')}
+function rez(){
+ $('rt').textContent=R.id?'Izmjena termina':'Zakažite termin';$('fs').textContent=R.id?'Sačuvaj izmjene':'Potvrdi termin';
+ const C=grupe(S.usluge),q=nrm($('sq').value.trim());if(!C.includes(G))G=R.u?gr(R.u):C[0];
+ $('sp').hidden=!!R.u;$('sg').innerHTML=C.map(k=>`<button data-k="${esc(k)}" aria-pressed="${!q&&k===G}"><img src="${src(k)}" alt="">${esc(k)}</button>`).join('');
+ pic(G);
+ const red=u=>`<button data-n="${esc(u.n)}" aria-pressed="${R.u?.n===u.n}"><i style="background:${boj(u)}"></i><span>${esc(u.n)}${R.u?'<br><small style="font-weight:400">Dodirnite za promjenu</small>':''}</span><em>${esc(u.m)} min, ${esc(km(u.c))}</em></button>`;
+ $('sv').innerHTML=(R.u?[R.u]:S.usluge.filter(u=>q?nrm(u.n+' '+gr(u)).includes(q):gr(u)===G)).map(red).join('')||'<p class="mut">Nema takve usluge.</p>';
+ $('rw').innerHTML=['',...S.radnice].map(w=>`<button data-w="${esc(w)}" aria-pressed="${R.w===w}">${w?esc(w):'Svejedno'}</button>`).join('');
+ strip($('rd'),R.d);$('wl').textContent=sd(monday(R.d))+' – '+sd(plus(monday(R.d),6));
+ const o=slots(R.d);if(R.u&&ready&&R.t!=null&&!o.some(x=>x.t===R.t))R.t=null;
+ $('sl').innerHTML=!R.u?`<p class="mut" style="grid-column:1/-1">${R.t!=null?'Vrijeme '+hm(R.t)+' je označeno. ':''}Prvo odaberite uslugu.</p>`:o.length?o.map(x=>`<button data-t="${x.t}" aria-pressed="${x.t===R.t}">${hm(x.t)}</button>`).join(''):'<p class="mut" style="grid-column:1/-1">Nema slobodnih termina ovaj dan. Odaberite drugi.</p>'}
+function kli(){const M=new Map();live().forEach(x=>{const k=x.tel.replace(/\D/g,'')||x.ime.toLowerCase();const c=M.get(k)||{ime:x.ime,tel:x.tel,n:0,c:0,z:''};if(x.d>=c.z){c.z=x.d;c.ime=x.ime;c.tel=x.tel}if(x.stanje!=='nije'){c.n++;c.c+=x.stanje==='dosla'?x.c:0}M.set(k,c)});
+ const q=$('q').value.trim().toLowerCase(),L=[...M.values()].filter(c=>(c.ime+' '+c.tel).toLowerCase().includes(q)).sort((a,b)=>a.ime.localeCompare(b.ime,'bs'));
+ $('kl').innerHTML=L.length?L.map(c=>`<div class="cl"><b>${esc(c.ime)}</b><span class="r">${km(c.c)} naplaćeno</span><span class="mut">${esc(c.tel)}</span><span class="mut r">${c.n} termina, zadnji ${sd(c.z)}</span></div>`).join(''):`<p class="mut">${q?'Nema rezultata.':'Klijentice se pojave ovdje čim zakažete prvi termin.'}</p>`}
+let P;
+function pod(){P=JSON.parse(JSON.stringify(S));$('pn').value=P.naziv;$('pa').value=P.adresa||'';$('pt').value=P.tel||'';$('pi').value=P.idb||'';$('ak').innerHTML=grupe(S.usluge).map(k=>`<option>${esc(k)}</option>`).join('');podR()}
+function podR(){
+ $('pu').innerHTML=P.usluge.map((u,i)=>(i&&gr(P.usluge[i-1])===gr(u)?'':`<h3 style="font-size:16px;margin-top:18px">${esc(gr(u))}</h3>`)+`<div class="set s3"><input data-i="${i}" data-f="n" value="${esc(u.n)}" aria-label="Usluga"><input data-i="${i}" data-f="m" type="number" min="5" step="5" value="${esc(u.m)}" aria-label="Minute"><input data-i="${i}" data-f="c" type="number" min="0" value="${esc(u.c)}" aria-label="Cijena"><button data-x="${i}" aria-label="Ukloni uslugu">✕</button></div>`).join('');
+ $('pr').innerHTML=P.radnice.map((w,i)=>`<div class="set s2"><input data-i="${i}" value="${esc(w)}" aria-label="Radnica"><button data-x="${i}" aria-label="Ukloni radnicu">✕</button></div>`).join('');
+ $('ph').innerHTML=[1,2,3,4,5,6,0].map(d=>{const h=P.sati[d];return `<div class="set s4"><span>${DN[d]}</span><input type="checkbox" data-d="${d}" ${h?'checked':''} aria-label="Radi ${DN[d]}">${h?`<input type="time" data-d="${d}" data-p="0" value="${hm(h[0])}" aria-label="Od"><input type="time" data-d="${d}" data-p="1" value="${hm(h[1])}" aria-label="Do">`:'<span class="mut">Ne radi</span>'}</div>`}).join('')}
+function zah(){const L=ceka();$('nbd').hidden=!L.length;$('nbd').textContent=L.length;try{L.length?navigator.setAppBadge?.(L.length):navigator.clearAppBadge?.()}catch(_){}
+ $('zah').hidden=!L.length;$('zah').innerHTML=`<h2>${L.length===1?'1 zahtjev čeka potvrdu':L.length+' zahtjeva čekaju potvrdu'}</h2>`+L.map(x=>`<button data-id="${esc(x.id)}"><span><b>${esc(x.ime)}</b>, ${esc(x.u)}</span><span>${esc(sd(x.d))} u ${hm(x.t)}, ${esc(x.w)}</span></button>`).join('')}
+function draw(){const ad=S.adresa||'',tl=S.tel||'',hr='tel:'+tl.replace(/[^\d+]/g,'');
+ $('nm').textContent=$('tnm').textContent=S.naziv;$('ia').textContent=ad;$('itl').textContent=$('ttl').textContent=tl;$('itl').href=$('ttl').href=hr;$('iid').textContent=S.idb||'';
+ filt();zah();if(view==='kal')kal();if(view==='rez')rez();if(view==='kli')kli()}
+const side=o=>{$('side').classList.toggle('open',o);$('scrim').classList.toggle('on',o)};
+function go(v){view=v;for(const i of['kal','rez','kli','pod'])$(i).hidden=i!==v;document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));side(false);if(v==='pod')pod();draw();scrollTo(0,0)}
+function nova(o){R={u:null,w:F.w||'',d:day<today()?today():day,t:null,id:null,...o};G='';$('sq').value='';$('f').reset();$('fe').textContent='';go('rez')}
+$('nav').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v==='rez')nova();else if(v)go(v)};
+$('mn').onclick=()=>side(true);$('scrim').onclick=()=>side(false);
+const setDay=k=>{day=k;mon=k.slice(0,8)+'01';kal()};
+$('pw').onclick=()=>setDay(plus(day,mode==='w'?-7:-1));$('nw').onclick=()=>setDay(plus(day,mode==='w'?7:1));$('td').onclick=()=>setDay(today());$('add').onclick=()=>nova();
+$('seg').onclick=e=>{const m=e.target.dataset.m;if(m){mode=m;kal()}};
+$('mp').onclick=()=>{const d=par(mon);d.setMonth(d.getMonth()-1);mon=key(d);mini()};$('mx').onclick=()=>{const d=par(mon);d.setMonth(d.getMonth()+1);mon=key(d);mini()};
+$('mg').onclick=e=>{const b=e.target.closest('button');if(b)setDay(b.dataset.k)};
+$('frw').onchange=e=>{F.w=e.target.value;kal()};$('fst').onchange=e=>{F.s=e.target.value;kal()};$('fgr').onchange=e=>{F.g=e.target.value;kal()};
+$('fx').onclick=()=>{F={w:'',s:'',g:''};$('frw').value=$('fst').value=$('fgr').value='';kal()};
+$('pw2').onclick=()=>{R.d=plus(R.d,-7);R.t=null;rez()};$('nw2').onclick=()=>{R.d=plus(R.d,7);R.t=null;rez()};
+$('rd').onclick=e=>{const b=e.target.closest('button');if(b){R.d=b.dataset.k;R.t=null;rez()}};
+$('cal').onclick=e=>{const v=e.target.closest('.ev');if(v)return det(v.dataset.id);const h=e.target.closest('button.h');if(h){mode='d';return setDay(h.dataset.k)}
+ const c=e.target.closest('.col');if(!c||c.dataset.k<today())return;const Z=mode==='w'?0.95:1.4,t=+c.dataset.a+Math.floor((e.clientY-c.getBoundingClientRect().top)/Z/15)*15;
+ nova({w:S.radnice.includes(c.dataset.w)?c.dataset.w:(F.w||''),d:c.dataset.k,t})};
+$('sv').onclick=e=>{const b=e.target.closest('button');if(b){R.u=R.u?null:S.usluge.find(u=>u.n===b.dataset.n);$('sq').value='';rez()}};
+$('sg').onclick=e=>{const b=e.target.closest('button');if(b){G=b.dataset.k;$('sq').value='';rez();$('sg').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}};$('sq').oninput=rez;
+$('rw').onclick=e=>{const b=e.target.closest('button');if(b){R.w=b.dataset.w;rez()}};
+$('sl').onclick=e=>{const b=e.target.closest('button');if(b){R.t=+b.dataset.t;rez()}};
+$('q').oninput=kli;
+$('zah').onclick=e=>{const b=e.target.closest('button');if(b)det(b.dataset.id)};
+async function save(x){const{id,created_at,token,izvor,obavijesteno,...d}=x;const isOld=id&&T.some(y=>y.id===id);
+ const q=isOld?sb.from('termini').update(d).eq('id',id).select().single():sb.from('termini').insert(d).select().single();
+ const{data,error}=await q;if(error)throw error;const i=T.findIndex(y=>y.id===data.id);if(i<0)T.push(data);else T[i]=data;draw();return data}
+const poruka=x=>`Poštovana ${x.ime}, Vaš termin u salonu ${S.naziv}${S.adresa?' ('+S.adresa.split(',').slice(0,2).join(',')+')':''}: ${dl(x.d)} u ${hm(x.t)}, ${x.u} (${x.w}). Ako ne možete doći, javite nam se${S.tel?' na '+S.tel:''}. Vidimo se!`;
+$('f').onsubmit=async e=>{e.preventDefault();const er=t=>$('fe').textContent=t,ime=$('fi').value.trim(),tel=$('ft').value.trim();er('');
+ if(!ready)return er('Termini se još učitavaju. Pokušajte za koji trenutak.');
+ if(!R.u)return er('Odaberite uslugu.');if(R.t==null)return er('Odaberite vrijeme.');if(!ime)return er('Upišite ime.');if(tel.replace(/\D/g,'').length<6)return er('Upišite broj telefona.');
+ const s=slots(R.d).find(x=>x.t===R.t);if(!s){rez();return er('Taj termin je upravo zauzet. Odaberite drugo vrijeme.')}
+ const old=T.find(x=>x.id===R.id),x={id:R.id||null,d:R.d,t:R.t,m:R.u.m,u:R.u.n,c:R.u.c,w:s.w,ime,tel,nap:$('fn').value.trim(),stanje:old?.stanje||'zakazano'};
+ $('fs').disabled=true;try{const y=await save(x);day=y.d;mon=day.slice(0,8)+'01';go('kal');det(y.id,true)}catch(_){er('Termin nije sačuvan. Provjerite internet i pokušajte ponovo.')}$('fs').disabled=false};
+const wa=x=>{let n=String(x.tel||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='387'+n.slice(1);return n};
+const potvrda=x=>`Poštovana ${x.ime}, Vaš termin u salonu ${S.naziv} je potvrđen: ${dl(x.d)} u ${hm(x.t)}, ${x.u}. Adresa: ${(S.adresa||'').split(',').slice(0,2).join(',')}. Vidimo se!`;
+function det(id,nov){const x=T.find(y=>y.id===id);if(!x)return;const D=$('dlg');const cek=x.stanje==='ceka'&&!exp(x),n=wa(x);
+ D.innerHTML=`<h2>${nov?'Termin je sačuvan':esc(x.ime)}</h2><p><b>${dl(x.d)}, ${hm(x.t)}–${hm(x.t+x.m)}</b></p><p>${nov?esc(x.ime)+', ':''}${esc(x.u)} kod ${esc(x.w)}, ${esc(km(x.c))}</p><p>Telefon: ${esc(x.tel)}</p>${x.nap?`<p class="mut">${esc(x.nap)}</p>`:''}
+ ${cek?`<div class="zah" style="margin:14px 0"><b>Zahtjev s web stranice čeka potvrdu.</b><div class="row" style="margin-top:10px"><button class="pri" data-s="zakazano">Potvrdi termin</button><button data-a="odb" class="err">Odbij</button></div></div>`:''}
+ ${x.stanje==='zakazano'&&x.izvor==='web'?`<p class="mut">Pošalji potvrdu klijentici: <a href="https://wa.me/${n}?text=${encodeURIComponent(potvrda(x))}" target="_blank" rel="noopener">WhatsApp</a> · <a href="viber://forward?text=${encodeURIComponent(potvrda(x))}">Viber</a></p>`:''}
+ ${x.stanje==='odbijeno'?'<p class="err">Zahtjev je odbijen.</p>':''}<p class="mut">${x.izvor==='web'?'Rezervisano preko web stranice':''}</p>
+ <div class="row" style="margin:16px 0" ${cek?'hidden':''}>${[['zakazano','Zakazano'],['dosla','Došla'],['nije','Nije došla']].map(s=>`<button data-s="${s[0]}" aria-pressed="${x.stanje===s[0]}">${s[1]}</button>`).join('')}</div>
+ <div class="row"><a class="btn" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none;font-weight:600" href="https://wa.me/${n}?text=${encodeURIComponent(poruka(x))}" target="_blank" rel="noopener">Podsjetnik na WhatsApp</a><button data-a="kop">Kopiraj podsjetnik</button><button data-a="izm">Izmijeni</button>${['otkazano','odbijeno'].includes(x.stanje)?'':'<button data-a="otk" class="err">Otkaži termin</button>'}</div><p class="err" id="de"></p><div class="row" style="margin-top:14px"><button class="pri" data-a="ok">Zatvori</button></div>`;
+ let sure=false;
+ D.onclick=async e=>{const b=e.target.closest('button');if(e.target===D)return D.close();if(!b)return;const a=b.dataset.a;
+  try{if(b.dataset.s){const y=await save({...x,stanje:b.dataset.s});if(cek&&b.dataset.s==='zakazano')return det(y.id);D.close()}
+  else if(a==='odb'){if(!sure){sure=true;b.textContent='Sigurno odbij?'}else{await save({...x,stanje:'odbijeno'});D.close()}}
+  else if(a==='ok')D.close();
+  else if(a==='kop'){try{await navigator.clipboard.writeText(poruka(x));b.textContent='Kopirano'}catch(_){$('de').textContent=poruka(x)}}
+  else if(a==='izm'){D.close();nova({u:svc(x)||{n:x.u,m:x.m,c:x.c},w:x.w,d:x.d,t:x.t,id:x.id});$('fi').value=x.ime;$('ft').value=x.tel;$('fn').value=x.nap||''}
+  else if(a==='otk'){if(!sure){sure=true;b.textContent='Sigurno otkaži?'}else{await save({...x,stanje:'otkazano'});D.close()}}}
+  catch(_){$('de').textContent='Nije sačuvano. Provjerite internet i pokušajte ponovo.'}};
+ if(!D.open)D.showModal()}
+$('pu').oninput=e=>{const{i,f}=e.target.dataset;P.usluge[i][f]=f==='n'?e.target.value:+e.target.value};
+$('pr').oninput=e=>{P.radnice[e.target.dataset.i]=e.target.value};
+$('pu').onclick=e=>{const x=e.target.dataset.x;if(x){P.usluge.splice(x,1);podR()}};
+$('pr').onclick=e=>{const x=e.target.dataset.x;if(x){P.radnice.splice(x,1);podR()}};
+$('au').onclick=()=>{const k=$('ak').value||'Ostalo';let i=P.usluge.map(gr).lastIndexOf(k)+1;if(!i)i=P.usluge.length;P.usluge.splice(i,0,{k,n:'',m:30,c:20});podR();$('pu').querySelector(`input[data-i="${i}"]`).focus()};
+$('ar').onclick=()=>{P.radnice.push('');podR();$('pr').lastElementChild.querySelector('input').focus()};
+$('ph').onchange=e=>{const{d,p}=e.target.dataset;if(p==null){P.sati[d]=e.target.checked?[540,1140]:null;podR()}else if(e.target.value)P.sati[d][p]=mh(e.target.value)};
+$('ps').onclick=async()=>{const er=$('pe');er.textContent='';if(!ready){er.textContent='Podaci se još učitavaju.';return}
+ P.naziv=$('pn').value.trim()||'Beauty Salon S&L';P.adresa=$('pa').value.trim();P.tel=$('pt').value.trim();P.idb=$('pi').value.trim();P.radnice=[...new Set(P.radnice.map(w=>w.trim()).filter(Boolean))];P.usluge=P.usluge.map(u=>({...u,n:u.n.trim()})).filter(u=>u.n);
+ if(!P.radnice.length||!P.usluge.length||P.usluge.some(u=>!(u.m>=5)||!(u.c>=0))||P.sati.some(h=>h&&h[0]>=h[1])){er.textContent='Potrebna je bar jedna usluga i radnica, trajanje od 5 minuta, i ispravno radno vrijeme.';return}
+ try{const{error}=await sb.from('postavke').update({data:P,updated_at:new Date().toISOString()}).eq('id',1);if(error)throw error;S=P;go('kal')}catch(_){er.textContent='Nije sačuvano. Pokušajte ponovo.'}};
+go('kal');setInterval(()=>{if(view==='kal')kal()},60000);
+const SURL='https://fgqrkrudtorzpvzurajy.supabase.co',SKEY='sb_publishable_CHExq5IQlKMJGreLZP3Xcg_zts9yP7I',VAPID='BAKZhKDWNpLiNRjCh6mSAMMR_u4Nub4x465xenSOTt5rb_ipMIr51vIU48bw5R3CWsexwRZ4XSyy3uEyVPKVQmA';
+const sb=window.supabase.createClient(SURL,SKEY,{auth:{persistSession:true,autoRefreshToken:true}});
+let kanal=null;
+async function ucitaj(){msg('Učitavam termine…');
+ const[a,b]=await Promise.all([sb.from('postavke').select('data').eq('id',1).single(),sb.from('termini').select('*').gte('d',plus(today(),-120)).order('d').limit(5000)]);
+ if(a.error||b.error){msg('Nema veze s bazom. Provjerite internet i osvježite stranicu.');return}
+ S=a.data.data;T=b.data;ready=true;msg('');draw();
+ const q=new URLSearchParams(location.search).get('t');if(q&&T.some(x=>x.id===q)){const x=T.find(y=>y.id===q);day=x.d;mon=day.slice(0,8)+'01';draw();det(q);history.replaceState(null,'',location.pathname)}
+ if(!kanal)kanal=sb.channel('termini').on('postgres_changes',{event:'*',schema:'public',table:'termini'},p=>{if(p.eventType==='DELETE'){T=T.filter(x=>x.id!==p.old.id)}else{const i=T.findIndex(x=>x.id===p.new.id);if(i<0)T.push(p.new);else T[i]=p.new}draw()}).on('postgres_changes',{event:'UPDATE',schema:'public',table:'postavke'},p=>{S=p.new.data;draw()}).subscribe()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready)ucitaj()});
+$('lf').onsubmit=async e=>{e.preventDefault();$('lerr').textContent='';$('lb').disabled=true;
+ const{error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});$('lb').disabled=false;
+ if(error){$('lerr').textContent=/invalid/i.test(error.message)?'Pogrešan e-mail ili šifra.':error.message;return}$('lp').value='';$('login').hidden=true;ucitaj()};
+$('odj').onclick=async()=>{await sb.auth.signOut();location.reload()};
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const b64=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+const ab=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function obvStanje(){const o=$('obv');if(!('serviceWorker'in navigator)||!('PushManager'in window)){o.textContent=ios&&!standalone?'🔔 Obavijesti: dodajte na početni ekran':'Obavijesti nisu podržane';return}
+ const r=await navigator.serviceWorker.register('sw.js');const s=await r.pushManager.getSubscription();o.textContent=s&&Notification.permission==='granted'?'🔔 Obavijesti su uključene':'🔔 Uključi obavijesti'}
+$('obv').onclick=async()=>{const o=$('obv');
+ if(ios&&!standalone){alertBox('Na iPhoneu: otvorite ovu stranicu u Safariju, dodirnite Podijeli → Dodaj na početni ekran. Zatim otvorite S&L Salon s početnog ekrana i ovdje uključite obavijesti.');return}
+ if(!('serviceWorker'in navigator)||!('PushManager'in window)){alertBox('Ovaj preglednik ne podržava obavijesti.');return}
+ try{const p=await Notification.requestPermission();if(p!=='granted'){alertBox('Obavijesti nisu dozvoljene. Uključite ih u postavkama telefona za S&L Salon.');return}
+  const r=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+  let s=await r.pushManager.getSubscription();if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
+  const{error}=await sb.from('push_pretplate').upsert({endpoint:s.endpoint,p256dh:ab(s.getKey('p256dh')),auth:ab(s.getKey('auth'))});if(error)throw error;
+  o.textContent='🔔 Obavijesti su uključene';alertBox('Obavijesti su uključene na ovom uređaju. Kad klijentica pošalje zahtjev, stići će vam obavijest.')}
+ catch(e){alertBox('Obavijesti se nisu uključile: '+(e.message||e))}};
+function alertBox(t){const D=$('dlg');D.innerHTML=`<h2>Obavijesti</h2><p>${esc(t)}</p><div class="row" style="margin-top:14px"><button class="pri" data-a="ok">U redu</button></div>`;D.onclick=e=>{if(e.target.closest('button')||e.target===D)D.close()};if(!D.open)D.showModal()}
+(async()=>{const{data:{session}}=await sb.auth.getSession();if(!session){$('login').hidden=false;msg('');return}ucitaj();obvStanje().catch(()=>{})})();
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN')obvStanje().catch(()=>{});if(ev==='SIGNED_OUT')$('login').hidden=false});
+}</script></body></html>
