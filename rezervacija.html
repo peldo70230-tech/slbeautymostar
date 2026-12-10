@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rezervacija termina · Beauty Salon S&amp;L</title>
+<meta name="claude:search" content="Stranica za online rezervaciju termina u beauty salonu: izbor usluge po grupama, radnice, dana i slobodnog vremena, unos imena i telefona, zahtjev koji čeka potvrdu salona i pregled statusa vlastitog termina. Crno-zlatni stil. Online booking, appointment request form.">
+<meta name="description" content="Rezervišite termin u Beauty Salonu S&amp;L, Maršala Tita 60, Mostar: izaberite uslugu, dan i slobodno vrijeme.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Figtree:wght@400;600&display=swap">
+<style>
+/* VOICE mirno, otmjeno, jasni koraci
+   IDEA zlatom ispisan obrazac za termin iz salonske knjige
+   PICTURE koraci kao numerisane kartice, slobodna vremena kao zlatna dugmad
+   COLOUR crna, ugljen, zlato, krem
+   TYPE Cinzel + Figtree
+   LAYOUT jedna kolona do 760px, sažetak izbora ljepljiv na dnu telefona */
+:root{color-scheme:dark;--bg:#0e0c0c;--pan:#171313;--pan2:#1f1a18;--ink:#f2eadf;--mut:#b9ad9d;--line:#3a322a;--gold:#c9a24d;--gl:#e3c47c;--bad:#ff9d90;--ok:#8fd19e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:500;color:var(--gl);line-height:1.15;margin:0;text-wrap:balance}
+a{color:var(--gl)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button,input,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gl);font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.f{background:var(--gold);color:#17110a}.btn:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.nav{border-bottom:1px solid var(--line);background:#0e0c0ce6;position:sticky;top:0;z-index:10;backdrop-filter:blur(8px)}
+.nav .in{max-width:760px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}.logo img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px var(--gold)}.logo b{font:500 16px Cinzel,serif;color:var(--gl)}
+.nav a.back{margin-left:auto;color:var(--mut);font-size:15px}
+main{max-width:760px;margin:auto;padding:28px 16px 120px}
+.lead{color:var(--mut);margin:8px 0 22px}
+.step{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.step h2{font-size:20px;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.step h2 i{font:600 15px Figtree,sans-serif;font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#17110a;flex:none}
+.step.off{opacity:.5}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.chips button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 4px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer}
+.chips img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.chips button[aria-pressed=true],.pick[aria-pressed=true]{border-color:var(--gold);background:#c9a24d22;color:var(--gl)}
+.list{display:grid;gap:6px}
+.pick{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--pan2);cursor:pointer;text-align:left}
+.pick span{flex:1}.pick small{color:var(--mut);white-space:nowrap}.pick b{color:var(--gl);white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row .pick{width:auto;flex:1 1 140px;justify-content:center}
+.days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(64px,1fr);gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.days button{scroll-snap-align:start;border:1px solid var(--line);background:var(--pan2);border-radius:12px;padding:8px 4px;cursor:pointer;line-height:1.2;min-height:72px}
+.days button small{display:block;color:var(--mut);font-size:13px}.days button b{display:block;font-size:20px}
+.days button:disabled{opacity:.35;cursor:default}
+.days button[aria-pressed=true]{background:var(--gold);color:#17110a;border-color:var(--gold)}.days button[aria-pressed=true] small{color:#3a2b10}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.slots button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--pan2);cursor:pointer;font-weight:600;font-variant-numeric:tabular-nums}
+.slots button[aria-pressed=true]{background:var(--gold);color:#17110a;border-color:var(--gold)}
+.mut{color:var(--mut);font-size:15px}
+label{display:block;font-weight:600;margin-bottom:12px}
+input,textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid #5a4d3d;background:var(--pan2);font-size:16px}
+textarea{min-height:80px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--mut)}.chk input{width:22px;min-height:22px;margin:2px 0 0;flex:none;accent-color:var(--gold)}
+.err{color:var(--bad);font-weight:600;min-height:1em}
+.sum{position:fixed;left:0;right:0;bottom:0;background:#0e0c0cf2;border-top:1px solid var(--line);backdrop-filter:blur(8px);z-index:9}
+.sum .in{max-width:760px;margin:auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center}
+.sum p{margin:0;flex:1;font-size:15px;line-height:1.35}.sum b{color:var(--gl)}
+.done{text-align:center;background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:30px 22px}
+.badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 18px;font-weight:600;margin:14px 0}
+.b-ceka{background:#c9a24d26;color:var(--gl);border:1px solid var(--gold)}.b-ok{background:#2c5a3a55;color:var(--ok);border:1px solid #4f9a66}.b-no{background:#5a2c2c55;color:var(--bad);border:1px solid #9a4f4f}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;text-align:left;max-width:420px;margin:16px auto}.dl dt{color:var(--mut)}.dl dd{margin:0;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.spin{width:22px;height:22px;border:3px solid #c9a24d44;border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;display:inline-block;vertical-align:middle}@keyframes sp{to{transform:rotate(1turn)}}
+</style>
+<nav class="nav"><div class="in"><a class="logo" href="index.html"><img src="img/logo.jpg" alt=""><b>Beauty Salon S&amp;L</b></a><a class="back" href="index.html">Nazad na stranicu</a></div></nav>
+<main>
+ <section id="forma">
+  <h1>Rezervacija termina</h1>
+  <p class="lead">Izaberite uslugu, dan i slobodno vrijeme. Salon potvrđuje svaki zahtjev, obično u toku radnog dana.</p>
+  <p id="load" class="mut"><span class="spin"></span> Učitavam slobodne termine…</p>
+  <div id="koraci" hidden>
+   <div class="step" id="s1"><h2><i>1</i>Usluga</h2><div class="chips" id="grupe"></div><div class="list" id="usluge"></div></div>
+   <div class="step off" id="s2"><h2><i>2</i>Kod koga</h2><div class="row" id="radnice"></div></div>
+   <div class="step off" id="s3"><h2><i>3</i>Dan</h2><div class="days" id="dani"></div></div>
+   <div class="step off" id="s4"><h2><i>4</i>Vrijeme</h2><div class="slots" id="vremena"></div></div>
+   <form class="step off" id="s5" novalidate><h2><i>5</i>Vaši podaci</h2>
+    <label>Ime i prezime<input id="ime" autocomplete="name" maxlength="80" required></label>
+    <label>Broj telefona<input id="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="06x xxx xxx" required></label>
+    <label>Napomena <span class="mut">(nije obavezno)</span><textarea id="nap" maxlength="200" placeholder="npr. želja za oblik ili boju"></textarea></label>
+    <label class="chk"><input type="checkbox" id="ok">Slažem se da salon koristi moje ime i broj telefona samo radi ovog termina.</label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn f" id="posalji" style="width:100%">Pošalji zahtjev za termin</button>
+   </form>
+  </div>
+ </section>
+ <section id="status" hidden><div class="done" id="st"></div></section>
+</main>
+<div class="sum" id="sum" hidden><div class="in"><p id="sumt"></p><button class="btn f" id="sumb">Dalje</button></div></div>
+<script>{
+const URL_='https://fgqrkrudtorzpvzurajy.supabase.co',KEY='sb_publishable_CHExq5IQlKMJGreLZP3Xcg_zts9yP7I';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api=async(path,body)=>{const r=await fetch(URL_+'/rest/v1/'+path,{method:body?'POST':'GET',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j?.message||'Greška u vezi. Pokušajte ponovo ili nas pozovite.');return j};
+const DN=['Nedjelja','Ponedjeljak','Utorak','Srijeda','Četvrtak','Petak','Subota'],DS=['Ned','Pon','Uto','Sri','Čet','Pet','Sub'],MJ=['januar','februar','mart','april','maj','juni','juli','august','septembar','oktobar','novembar','decembar'];
+const IM={'Šminkanje':'smink','Manikura i nokti':'nokti','Pedikura':'nokti','Obrve i trepavice':'obrve','Čišćenje lica':'lice','Hydrafacial':'hydra','Pletenice':'pletenice'};
+const p2=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),par=k=>{const a=k.split('-');return new Date(+a[0],a[1]-1,+a[2])},plus=(k,n)=>{const d=par(k);d.setDate(d.getDate()+n);return key(d)},hm=m=>p2(Math.floor(m/60))+':'+p2(m%60);
+const dl=k=>{const d=par(k);return DN[d.getDay()]+', '+d.getDate()+'. '+MJ[d.getMonth()]};
+const now=()=>{const d=new Date();return{k:key(d),m:d.getHours()*60+d.getMinutes()}};
+let S=null,Z=[],R={u:null,w:'',d:null,t:null},G='';
+const DANA=28;
+
+function grupe(){return [...new Set(S.usluge.map(u=>u.k||'Ostalo'))]}
+function slobodna(k){const u=R.u,h=S.sati[par(k).getDay()];if(!u||!h)return[];const n=now();const o=[];
+ for(let t=h[0];t+u.m<=h[1];t+=15){if(k===n.k&&t<=n.m+30)continue;const W=R.w?[R.w]:S.radnice;if(W.some(w=>!Z.some(z=>z.d===k&&z.w===w&&t<z.t+z.m&&z.t<t+u.m)))o.push(t)}return o}
+function draw(){
+ const C=grupe();if(!C.includes(G))G=C[0];
+ $('grupe').innerHTML=C.map(k=>`<button type="button" data-k="${esc(k)}" aria-pressed="${k===G}"><img src="img/${IM[k]||'logo'}.jpg" alt="">${esc(k)}</button>`).join('');
+ const L=R.u?[R.u]:S.usluge.filter(u=>(u.k||'Ostalo')===G);
+ $('usluge').innerHTML=L.map(u=>`<button type="button" class="pick" data-n="${esc(u.n)}" aria-pressed="${R.u?.n===u.n}"><span>${esc(u.n)}${R.u?'<br><small>Dodirnite za promjenu usluge</small>':''}</span><small>${esc(u.m)} min</small><b>${esc(u.c)} KM</b></button>`).join('');
+ $('grupe').hidden=!!R.u;
+ $('radnice').innerHTML=['',...S.radnice].map(w=>`<button type="button" class="pick" data-w="${esc(w)}" aria-pressed="${R.w===w}">${w?esc(w):'Svejedno'}</button>`).join('');
+ const n=now();let dh='';for(let i=0;i<DANA;i++){const k=plus(n.k,i),d=par(k),ok=!!S.sati[d.getDay()]&&(!R.u||slobodna(k).length>0);dh+=`<button type="button" data-k="${k}" aria-pressed="${k===R.d}" ${ok?'':'disabled'} aria-label="${dl(k)}"><small>${DS[d.getDay()]}</small><b>${d.getDate()}</b><small>${MJ[d.getMonth()].slice(0,3)}</small></button>`}
+ $('dani').innerHTML=dh;
+ const V=R.d&&R.u?slobodna(R.d):[];if(R.t!=null&&!V.includes(R.t))R.t=null;
+ $('vremena').innerHTML=!R.u?'<p class="mut" style="grid-column:1/-1">Prvo izaberite uslugu.</p>':!R.d?'<p class="mut" style="grid-column:1/-1">Izaberite dan.</p>':V.length?V.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===R.t}">${hm(t)}</button>`).join(''):'<p class="mut" style="grid-column:1/-1">Nema slobodnih vremena ovaj dan. Izaberite drugi dan ili drugu radnicu.</p>';
+ $('s2').classList.toggle('off',!R.u);$('s3').classList.toggle('off',!R.u);$('s4').classList.toggle('off',!R.d);$('s5').classList.toggle('off',R.t==null);
+ const parts=[R.u&&`<b>${esc(R.u.n)}</b>`,R.d&&dl(R.d),R.t!=null&&'u '+hm(R.t),R.w&&'kod '+esc(R.w)].filter(Boolean);
+ $('sum').hidden=!R.u;$('sumt').innerHTML=parts.join(', ')+(R.u?` · ${esc(R.u.c)} KM`:'');
+ const nx=!R.d?'s3':R.t==null?'s4':'s5';$('sumb').textContent=nx==='s5'?'Unesite podatke':'Dalje';$('sumb').dataset.go=nx}
+const go=id=>$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+$('grupe').onclick=e=>{const b=e.target.closest('button');if(b){G=b.dataset.k;draw()}};
+$('usluge').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(R.u){R.u=null}else{R.u=S.usluge.find(u=>u.n===b.dataset.n);draw();return go('s2')}draw()};
+$('radnice').onclick=e=>{const b=e.target.closest('button');if(b){R.w=b.dataset.w;draw();go('s3')}};
+$('dani').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){R.d=b.dataset.k;R.t=null;draw();go('s4')}};
+$('vremena').onclick=e=>{const b=e.target.closest('button');if(b){R.t=+b.dataset.t;draw();go('s5')}};
+$('sumb').onclick=()=>go($('sumb').dataset.go);
+$('s5').onsubmit=async e=>{e.preventDefault();const er=t=>$('err').textContent=t;er('');
+ const ime=$('ime').value.trim(),tel=$('tel').value.trim();
+ if(!R.u)return er('Izaberite uslugu.');if(!R.d||R.t==null)return er('Izaberite dan i vrijeme.');if(ime.length<2)return er('Upišite ime i prezime.');if(tel.replace(/\D/g,'').length<6)return er('Upišite broj telefona.');if(!$('ok').checked)return er('Potvrdite saglasnost za korištenje podataka.');
+ $('posalji').disabled=true;$('posalji').innerHTML='<span class="spin"></span> Šaljem…';
+ try{const tok=await api('rpc/rezervisi',{p_usluga:R.u.n,p_radnica:R.w,p_d:R.d,p_t:R.t,p_ime:ime,p_tel:tel,p_nap:$('nap').value.trim()});
+  try{const L=JSON.parse(localStorage.getItem('sl_termini')||'[]');L.unshift(tok);localStorage.setItem('sl_termini',JSON.stringify(L.slice(0,5)))}catch(_){}
+  history.replaceState(null,'','?t='+tok);await status(tok,true)}
+ catch(x){er(x.message);await ucitajZauzeto().catch(()=>{});draw()}
+ $('posalji').disabled=false;$('posalji').textContent='Pošalji zahtjev za termin'};
+async function ucitajZauzeto(){const n=now();Z=await api(`rpc/zauzeto?od=${n.k}&do_=${plus(n.k,DANA)}`)}
+const ST={ceka:['b-ceka','Čeka potvrdu salona','Salon će pregledati zahtjev i potvrditi termin. Status možete provjeriti na ovoj stranici, sačuvajte link.'],zakazano:['b-ok','Potvrđeno ✓','Vidimo se! Ako ne možete doći, otkažite termin ili nas pozovite.'],dosla:['b-ok','Završeno','Hvala što ste bili kod nas.'],nije:['b-no','Niste došli',''],otkazano:['b-no','Otkazano','Ovaj termin je otkazan.'],odbijeno:['b-no','Salon nije mogao prihvatiti termin','Pozovite nas na 063 115 505 da dogovorimo drugo vrijeme.'],isteklo:['b-no','Zahtjev je istekao','Salon nije stigao potvrditi zahtjev. Pošaljite novi ili nas pozovite.']};
+function ics(x){const s=par(x.d);s.setMinutes(x.t);const e=new Date(s.getTime()+x.m*60000),f=d=>d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'T'+p2(d.getHours())+p2(d.getMinutes())+'00';
+ return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//SL//Termin//BS\r\nBEGIN:VEVENT\r\nUID:${x.d}-${x.t}@slbeautymostar.com\r\nDTSTART:${f(s)}\r\nDTEND:${f(e)}\r\nSUMMARY:${x.u} – Beauty Salon S&L\r\nLOCATION:Maršala Tita 60\\, Mostar\r\nEND:VEVENT\r\nEND:VCALENDAR`)}
+async function status(tok,nov){$('forma').hidden=true;$('sum').hidden=true;$('status').hidden=false;const st=$('st');st.innerHTML='<span class="spin"></span>';scrollTo(0,0);
+ try{const r=await api('rpc/moj_termin',{p_token:tok});const x=r&&r[0];if(!x){st.innerHTML='<h1>Termin nije pronađen</h1><p class="mut">Provjerite link ili nas pozovite na 063 115 505.</p><div class="acts"><a class="btn f" href="rezervacija.html">Nova rezervacija</a></div>';return}
+  const [c,l,o]=ST[x.stanje]||ST.ceka,aktivan=['ceka','zakazano'].includes(x.stanje);
+  st.innerHTML=`<h1>${nov?'Zahtjev je poslan':'Vaš termin'}</h1><span class="badge ${c}">${l}</span><p class="mut">${o}</p>
+  <dl class="dl"><dt>Usluga</dt><dd>${esc(x.u)}</dd><dt>Dan</dt><dd>${esc(dl(x.d))}</dd><dt>Vrijeme</dt><dd>${hm(x.t)} – ${hm(x.t+x.m)}</dd><dt>Kod</dt><dd>${esc(x.w)}</dd><dt>Cijena</dt><dd>${esc(x.c)} KM</dd><dt>Ime</dt><dd>${esc(x.ime)}</dd></dl>
+  <div class="acts">${aktivan?`<a class="btn" href="${ics(x)}" download="termin-sl.ics">Dodaj u kalendar</a><button class="btn" id="otk">Otkaži termin</button>`:''}<a class="btn f" href="rezervacija.html">Nova rezervacija</a></div>
+  <p class="err" id="serr" style="margin-top:12px"></p><p class="mut" style="margin-top:16px">Beauty Salon S&amp;L · Maršala Tita 60, Mostar · <a href="tel:+38763115505">063 115 505</a></p>`;
+  let sure=false;const ob=$('otk');if(ob)ob.onclick=async()=>{if(!sure){sure=true;ob.textContent='Sigurno otkaži?';return}ob.disabled=true;try{await api('rpc/otkazi_termin',{p_token:tok});status(tok)}catch(e){$('serr').textContent=e.message;ob.disabled=false}}}
+ catch(e){st.innerHTML=`<h1>Nema veze</h1><p class="mut">${esc(e.message)}</p><div class="acts"><button class="btn f" onclick="location.reload()">Pokušaj ponovo</button></div>`}}
+(async()=>{const tok=new URLSearchParams(location.search).get('t');
+ if(tok&&/^[0-9a-f-]{36}$/i.test(tok))return status(tok);
+ try{const [p]=await Promise.all([api('postavke?select=data&id=eq.1'),ucitajZauzeto()]);S=p[0].data;$('load').hidden=true;$('koraci').hidden=false;
+  const q=new URLSearchParams(location.search).get('u');if(q){const u=S.usluge.find(x=>x.n===q);if(u){R.u=u;G=u.k}}draw()}
+ catch(e){$('load').innerHTML=`Ne mogu učitati termine (${esc(e.message)}). Pozovite nas na <a href="tel:+38763115505">063 115 505</a>.`}
+ setInterval(()=>{if(!$('koraci').hidden)ucitajZauzeto().then(draw).catch(()=>{})},60000)})();
+}</script></body></html>

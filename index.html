@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="bs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beauty Salon S&amp;L Mostar</title>
+<meta name="claude:search" content="Web stranica beauty salona u Mostaru: naslovna sa zlatnom animiranom WebGL pozadinom i logom, cjenovnik usluga po grupama (nokti, pedikura, šminkanje, obrve i trepavice, čišćenje lica, Hydrafacial, pletenice), galerija, radno vrijeme i kontakt. Crno-zlatni stil, kao štampani cjenovnik. Salon website, landing page, price list.">
+<meta name="description" content="Beauty Salon S&amp;L, Maršala Tita 60, Mostar. Manikura, nadogradnja noktiju, pedikura, šminkanje, obrve i trepavice, čišćenje lica, Hydrafacial i pletenice. Pozovite 063 115 505.">
+<link rel="canonical" href="https://slbeautymostar.com/">
+<link rel="icon" href="img/logo.jpg">
+<meta property="og:title" content="Beauty Salon S&amp;L Mostar">
+<meta property="og:description" content="Nokti, obrve, šminka, čišćenje lica i Hydrafacial u Mostaru. Maršala Tita 60, tel. 063 115 505.">
+<meta property="og:image" content="https://slbeautymostar.com/img/logo-velik.jpg">
+<meta property="og:url" content="https://slbeautymostar.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Beauty Salon S&L","url":"https://slbeautymostar.com/","telephone":"+38763115505","image":"https://slbeautymostar.com/img/logo-velik.jpg","priceRange":"5–550 KM","address":{"@type":"PostalAddress","streetAddress":"Maršala Tita 60","addressLocality":"Mostar","addressRegion":"Hercegovačko-neretvanski kanton","addressCountry":"BA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"15:00"}]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Figtree:wght@400;600&display=swap">
+<style>
+/* VOICE occasion: luksuzni salon, miran i otmjen
+   IDEA štampani crno-zlatni cjenovnik salona
+   PICTURE zlatna svila (WebGL) iza velikog loga S&L
+   COLOUR crna #0e0c0c, ugljen #171313, zlato #c9a24d, krem tekst
+   TYPE Cinzel + Figtree
+   LAYOUT traka navigacije, naslovna na cijelu širinu, cjenovnik u kolonama, galerija, vrijeme i kontakt, podnožje */
+:root{color-scheme:dark;--bg:#0e0c0c;--pan:#171313;--ink:#f2eadf;--mut:#b9ad9d;--line:#3a322a;--gold:#c9a24d;--gl:#e3c47c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Cinzel,"Trajan Pro",Georgia,serif;font-weight:500;color:var(--gl);line-height:1.15;margin:0;text-wrap:balance}
+.foil{background:linear-gradient(100deg,#a9802f 0%,#f7e2a6 28%,#c9a24d 45%,#fff1c7 58%,#b8913f 78%,#e9cd85 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+a{color:var(--gl)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:1px solid var(--gold);color:var(--gl);text-decoration:none;font-weight:600;white-space:nowrap}
+.btn{position:relative;overflow:hidden;isolation:isolate}.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,#fff5 50%,transparent 70%);transform:translateX(-130%)}.btn:hover::after{transform:translateX(130%);transition:transform .8s}
+.hero .btn.f::after{animation:shine 5s 1.5s infinite}@keyframes shine{0%,70%{transform:translateX(-130%)}90%,100%{transform:translateX(130%)}}
+.foil{background-size:260% 100%;animation:foil 7s ease-in-out infinite alternate}@keyframes foil{from{background-position:0% 0}to{background-position:100% 0}}
+#prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:30;background:linear-gradient(90deg,#a9802f,#fff1c7,#c9a24d);box-shadow:0 0 8px #c9a24d}
+.btn.f{background:var(--gold);color:#17110a}.btn:hover{background:#c9a24d22}.btn.f:hover{background:var(--gl)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div id="prog" aria-hidden="true"></div>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:#0e0c0ce6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}.logo img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px var(--gold)}.logo b{font:500 17px Cinzel,serif;color:var(--gl)}
+.links{display:flex;gap:4px;margin-left:auto}.links a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px}.links a:hover{color:var(--gl)}
+.nav .btn{min-height:44px;padding:8px 18px}
+@media(max-width:860px){.nav .wrap{flex-wrap:wrap;gap:0 12px;padding-block:6px}.logo b{font-size:15px}.links{order:3;width:100%;margin:0;overflow-x:auto;border-top:1px solid var(--line)}.links a{flex:none;padding:10px 10px}.nav .btn{margin-left:auto}}@media(max-width:420px){.hm{display:none}.logo img{width:38px;height:38px}}
+</style>
+<nav class="nav"><div class="wrap">
+ <a class="logo" href="#pocetak"><img src="img/logo.jpg" alt="" width="44" height="44"><b>Beauty Salon S&amp;L</b></a>
+ <div class="links"><a href="#usluge">Usluge i cijene</a><a href="#galerija">Galerija</a><a href="#vrijeme">Radno vrijeme</a><a href="#kontakt">Kontakt</a></div>
+ <a class="btn f" href="rezervacija.html">Rezerviši<span class="hm"> termin</span></a>
+</div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden;min-height:min(88svh,760px);display:grid;place-items:center;text-align:center;padding:56px 16px 64px;background:radial-gradient(ellipse at 50% 40%,#3a2e1c,#0e0c0c 70%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;display:grid;justify-items:center;gap:18px;max-width:760px}
+.ring{position:relative;padding:10px;border-radius:50%}.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 55%,#c9a24d 75%,#fff1c7 82%,transparent 90%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+.hero .big{display:block;width:clamp(170px,26vw,250px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2px var(--gold),0 20px 60px #000c}
+.hero h1{font-size:clamp(34px,6vw,60px);color:#f6e3b4;text-shadow:0 2px 18px #000}
+.hero p{margin:0;font-size:clamp(17px,2.2vw,20px);color:#efe4d2;text-shadow:0 1px 10px #000}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}.cta .btn{background:#0e0c0cb3}.cta .btn.f{background:var(--gold)}
+.today{font-size:15px;color:#e9dcc6;background:#0e0c0cb3;border:1px solid var(--line);border-radius:999px;padding:6px 16px}
+</style>
+<header class="hero" id="pocetak">
+ <canvas id="silk" aria-hidden="true"></canvas><canvas id="spark" aria-hidden="true" style="pointer-events:none"></canvas>
+ <div class="in">
+  <div class="ring"><img class="big" src="img/logo-velik.jpg" alt="Logo Beauty Salon S&amp;L" width="250" height="250"></div>
+  <h1><span class="foil">Beauty Salon S&amp;L</span></h1>
+  <p>Nokti, obrve i trepavice, šminka, čišćenje lica i Hydrafacial tretmani u Mostaru.</p>
+  <div class="cta"><a class="btn f" href="rezervacija.html">Rezerviši termin online</a><a class="btn" href="tel:+38763115505">Pozovite 063 115 505</a><a class="btn" href="https://wa.me/38763115505">WhatsApp</a><a class="btn" href="viber://chat?number=%2B38763115505">Viber</a></div>
+  <span class="today" id="today">Maršala Tita 60, Mostar</span>
+ </div>
+</header>
+
+<style>
+.facts{border-block:1px solid var(--line);background:linear-gradient(90deg,#120f0e,#1c1714,#120f0e)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.fact{display:flex;align-items:center;gap:14px;padding:22px 18px}.fact+.fact{border-left:1px solid var(--line)}
+.fact svg{width:40px;height:40px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.fact b{display:block;font:500 17px Cinzel,serif;color:var(--gl)}.fact span{font-size:14.5px;color:var(--mut)}
+@media(max-width:900px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(3){border-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:480px){.fact{padding:16px 8px;gap:10px}.fact svg{width:32px;height:32px}.fact b{font-size:15px}.fact span{font-size:13px}}
+</style>
+<div class="facts"><div class="wrap">
+ <div class="fact"><svg viewBox="0 0 40 40"><path d="M20 4l3.5 9.5L33 17l-9.5 3.5L20 30l-3.5-9.5L7 17l9.5-3.5z"/><path d="M32 28l1.2 3 3 1.2-3 1.2L32 36l-1.2-2.6-3-1.2 3-1.2z"/></svg><div><b>80 usluga</b><span>nokti, obrve, šminka, lice</span></div></div>
+ <div class="fact"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13"/><path d="M20 3v4M20 33v4M3 20h4M33 20h4M8 8l3 3M29 29l3 3M8 32l3-3M29 11l3-3"/></svg><div><b>Hydrafacial</b><span>i LED terapija lica</span></div></div>
+ <div class="fact"><svg viewBox="0 0 40 40"><rect x="7" y="9" width="26" height="24" rx="3"/><path d="M7 16h26M13 5v7M27 5v7M14 24l4 4 8-8"/></svg><div><b>Online rezervacija</b><span>ili telefon, Viber, WhatsApp</span></div></div>
+ <div class="fact"><svg viewBox="0 0 40 40"><path d="M20 36s11-10.5 11-19a11 11 0 0 0-22 0c0 8.5 11 19 11 19z"/><circle cx="20" cy="17" r="4"/></svg><div><b>Mostar</b><span>Maršala Tita 60</span></div></div>
+</div></div>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
+.feat .ph{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.feat .ph img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 2px var(--gold),0 0 0 14px #c9a24d14,0 30px 80px #000}
+.feat .ph canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.feat .ph small{position:absolute;right:4%;bottom:8%;background:var(--gold);color:#17110a;font-weight:600;border-radius:999px;padding:8px 16px;font-size:15px;box-shadow:0 8px 24px #000a}
+.feat h2{text-align:left;font-size:clamp(30px,4vw,44px)}.feat p{color:#ddd1bf;max-width:52ch}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.pk div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--pan);text-align:center}.pk span{display:block;font-size:14px;color:var(--mut)}.pk b{font:500 26px Cinzel,serif;color:var(--gl);white-space:nowrap}
+@media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}.feat .ph{max-width:300px}.pk b{font-size:21px}.pk{gap:8px}.pk div{padding:12px 6px}}
+</style>
+<section class="sec"><div class="wrap feat">
+ <div class="ph"><img src="img/hydra.jpg" alt="Hydrafacial tretman" loading="lazy"><canvas id="voda" aria-hidden="true"></canvas><small>Od 50 KM</small></div>
+ <div>
+  <h2><span class="foil">Hydrafacial tretmani</span></h2>
+  <p>Dubinsko čišćenje, piling i hidratacija kože u jednom tretmanu. Birajte osnovni, premium ili luksuzni tretman, uz dodatke kao što su LED maska, vitaminska infuzija i kolagenski booster.</p>
+  <div class="pk"><div><span>Osnovni</span><b>80 KM</b></div><div><span>Premium</span><b>100 KM</b></div><div><span>Luksuzni</span><b>140 KM</b></div></div>
+  <div class="cta" style="justify-content:flex-start"><a class="btn f" href="rezervacija.html?u=Hydrafacial%20osnovni">Zakažite tretman</a><a class="btn" href="#hydrafacial">Svi tretmani i paketi</a></div>
+ </div>
+</div></section>
+
+<style>
+.sec{padding:clamp(48px,7vw,96px) 0}.sec h2{font-size:clamp(28px,4vw,40px);text-align:center;display:flex;align-items:center;justify-content:center;gap:18px}.sec>.wrap>h2::before,.sec>.wrap>h2::after{content:"";flex:0 1 120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.sec>.wrap>h2::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.sub{text-align:center;color:var(--mut);margin:10px 0 28px}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center}
+.chips a{flex:none;display:inline-flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;min-height:46px}.chips a:hover{border-color:var(--gold)}
+.chips img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.menu{columns:3 330px;column-gap:28px;margin-top:22px}
+.grp:hover{border-color:#6b5532;box-shadow:0 0 30px #c9a24d14}.grp{transition:border-color .3s,box-shadow .3s;break-inside:avoid;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:20px 22px 16px;margin-bottom:28px;display:inline-block;width:100%}
+.grp summary{list-style:none;cursor:pointer}.grp summary::-webkit-details-marker{display:none}.grp summary::after{content:"";display:none}
+.grp:not([open]) header{border-bottom:0;margin-bottom:0;padding-bottom:0}.chev{margin-left:auto;width:12px;height:12px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .2s;display:none}.grp[open] .chev{transform:rotate(-135deg)}.cnt{display:none;font-size:14px;color:var(--mut)}
+@media(max-width:700px){.chev,.cnt{display:block}.grp{margin-bottom:12px}}
+.grp header{display:flex;align-items:center;gap:16px;margin-bottom:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.grp header img{width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--gold);flex:none}
+.grp h3{font-size:22px;letter-spacing:.02em}.grp h4{font-size:14.5px;margin:16px 0 4px;color:var(--gold);font-family:Figtree,sans-serif;font-weight:600}
+.grp ul{list-style:none;margin:0;padding:0}
+.grp li{display:flex;align-items:baseline;gap:8px;padding:5px 0;font-size:16px}.grp li span{flex:0 1 auto}
+.grp li i{flex:1 1 12px;border-bottom:1px dotted #6b5c48;transform:translateY(-4px)}.grp li b{font-weight:600;color:var(--gl);white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+<section class="sec" id="usluge"><div class="wrap">
+ <h2><span class="foil">Usluge i cijene</span></h2><p class="sub">Cijene su u KM, PDV je uključen.</p>
+ <div class="chips"><a href="#manikura-i-nokti"><img src="img/nokti.jpg" alt="" width="36" height="36">Manikura i nokti</a><a href="#pedikura"><img src="img/nokti.jpg" alt="" width="36" height="36">Pedikura</a><a href="#sminkanje"><img src="img/smink.jpg" alt="" width="36" height="36">Šminkanje</a><a href="#obrve-i-trepavice"><img src="img/obrve.jpg" alt="" width="36" height="36">Obrve i trepavice</a><a href="#ciscenje-lica"><img src="img/lice.jpg" alt="" width="36" height="36">Čišćenje lica</a><a href="#hydrafacial"><img src="img/hydra.jpg" alt="" width="36" height="36">Hydrafacial</a><a href="#pletenice"><img src="img/pletenice.jpg" alt="" width="36" height="36">Pletenice</a></div>
+ <div class="menu"><details class="grp" id="manikura-i-nokti" open><summary><header><img src="img/nokti.jpg" alt="Manikura i nokti" width="72" height="72" loading="lazy"><div><h3>Manikura i nokti</h3><span class="cnt">24 usluga</span></div><i class="chev"></i></header></summary><ul><li><span>Klasična manikura</span><i></i><b>20 KM</b></li><li><span>Lakiranje noktiju</span><i></i><b>10 KM</b></li><li><span>Popravak jednog nokta</span><i></i><b>5 KM</b></li><li><span>Trajni lak</span><i></i><b>30 KM</b></li><li><span>Skidanje trajnog laka</span><i></i><b>10 KM</b></li><li><span>Skidanje tuđeg trajnog laka</span><i></i><b>15 KM</b></li><li><span>Gel na prirodne nokte</span><i></i><b>35 KM</b></li><li><span>Nadogradnja tipsama S/M</span><i></i><b>40 KM</b></li><li><span>Nadogradnja tipsama L</span><i></i><b>50 KM</b></li><li><span>Nadogradnja tipsama XL</span><i></i><b>60 KM</b></li><li><span>Korekcija tipsama S/M</span><i></i><b>30 KM</b></li><li><span>Korekcija tipsama L</span><i></i><b>35 KM</b></li><li><span>Korekcija tipsama XL</span><i></i><b>40 KM</b></li><li><span>Nadogradnja šablonama S/M</span><i></i><b>45 KM</b></li><li><span>Nadogradnja šablonama L</span><i></i><b>50 KM</b></li><li><span>Nadogradnja šablonama XL</span><i></i><b>60 KM</b></li><li><span>Korekcija šablonama S/M</span><i></i><b>35 KM</b></li><li><span>Korekcija šablonama L</span><i></i><b>40 KM</b></li><li><span>Korekcija šablonama XL</span><i></i><b>50 KM</b></li><li><span>Skidanje gela</span><i></i><b>15 KM</b></li><li><span>Ombre na nokte</span><i></i><b>5 KM</b></li><li><span>Nail art (2–4 nokta)</span><i></i><b>5 KM</b></li><li><span>Nail art (5–10 noktiju)</span><i></i><b>10 KM</b></li><li><span>French</span><i></i><b>10 KM</b></li></ul></details><details class="grp" id="pedikura" open><summary><header><img src="img/nokti.jpg" alt="Pedikura" width="72" height="72" loading="lazy"><div><h3>Pedikura</h3><span class="cnt">2 usluga</span></div><i class="chev"></i></header></summary><ul><li><span>Klasična pedikura</span><i></i><b>30 KM</b></li><li><span>Pedikura sa gelom</span><i></i><b>35 KM</b></li></ul></details><details class="grp" id="sminkanje" open><summary><header><img src="img/smink.jpg" alt="Šminkanje" width="72" height="72" loading="lazy"><div><h3>Šminkanje</h3><span class="cnt">3 usluga</span></div><i class="chev"></i></header></summary><ul><li><span>Dnevna šminka</span><i></i><b>50 KM</b></li><li><span>Profesionalno šminkanje (bez trepavica)</span><i></i><b>60 KM</b></li><li><span>Profesionalno šminkanje (sa trepavicama)</span><i></i><b>70 KM</b></li></ul></details><details class="grp" id="obrve-i-trepavice" open><summary><header><img src="img/obrve.jpg" alt="Obrve i trepavice" width="72" height="72" loading="lazy"><div><h3>Obrve i trepavice</h3><span class="cnt">17 usluga</span></div><i class="chev"></i></header></summary><ul><li><span>Oblikovanje obrva koncem</span><i></i><b>15 KM</b></li><li><span>Nadusnice koncem</span><i></i><b>7 KM</b></li><li><span>Brada koncem</span><i></i><b>7 KM</b></li><li><span>Cijelo lice koncem</span><i></i><b>25 KM</b></li><li><span>Zalisci (solufi)</span><i></i><b>10 KM</b></li><li><span>Čupanje obrva pincetom</span><i></i><b>10 KM</b></li></ul><h4>Farbanje obrva</h4><ul><li><span>Obična boja</span><i></i><b>10 KM</b></li><li><span>Hibridna boja</span><i></i><b>15 KM</b></li><li><span>Kana</span><i></i><b>20 KM</b></li></ul><h4>Paketi</h4><ul><li><span>Threading + obična boja</span><i></i><b>20 KM</b></li><li><span>Threading + hibridna boja</span><i></i><b>25 KM</b></li><li><span>Threading + kana</span><i></i><b>30 KM</b></li><li><span>Brow lift + farbanje obična boja</span><i></i><b>35 KM</b></li><li><span>Brow lift + farbanje hibridna boja</span><i></i><b>40 KM</b></li><li><span>Brow lift + farbanje kana</span><i></i><b>45 KM</b></li><li><span>Laminacija obrva (brow lift)</span><i></i><b>40 KM</b></li><li><span>Podizanje trepavica (lash lift)</span><i></i><b>40 KM</b></li></ul></details><details class="grp" id="ciscenje-lica" open><summary><header><img src="img/lice.jpg" alt="Čišćenje lica" width="72" height="72" loading="lazy"><div><h3>Čišćenje lica</h3><span class="cnt">12 usluga</span></div><i class="chev"></i></header></summary><ul><li><span>Klasično čišćenje lica</span><i></i><b>40 KM</b></li><li><span>Dubinsko čišćenje lica</span><i></i><b>50 KM</b></li><li><span>Medicinsko čišćenje lica sa iglama</span><i></i><b>60 KM</b></li><li><span>Ultrazvučno čišćenje lica</span><i></i><b>45 KM</b></li><li><span>Dubinsko ultrazvučno čišćenje + masaža + serum</span><i></i><b>60 KM</b></li><li><span>Relax masaža lica</span><i></i><b>30 KM</b></li><li><span>Lifting masaža lica</span><i></i><b>35 KM</b></li><li><span>Enzimski piling</span><i></i><b>40 KM</b></li><li><span>Enzimski piling + LED maska</span><i></i><b>60 KM</b></li><li><span>LED svjetlosna terapija</span><i></i><b>20 KM</b></li><li><span>LED terapija + hidratantna maska</span><i></i><b>30 KM</b></li><li><span>Dermapen / microneedling</span><i></i><b>100 KM</b></li></ul></details><details class="grp" id="hydrafacial" open><summary><header><img src="img/hydra.jpg" alt="Hydrafacial" width="72" height="72" loading="lazy"><div><h3>Hydrafacial</h3><span class="cnt">20 usluga</span></div><i class="chev"></i></header></summary><h4>Glavni tretmani</h4><ul><li><span>Hydrafacial osnovni</span><i></i><b>80 KM</b></li><li><span>Hydrafacial premium</span><i></i><b>100 KM</b></li><li><span>Hydrafacial luksuzni</span><i></i><b>140 KM</b></li></ul><h4>Dodatni tretmani</h4><ul><li><span>LED maska (dodatak)</span><i></i><b>20 KM</b></li><li><span>Vitaminska infuzija</span><i></i><b>20 KM</b></li><li><span>Kolagenski booster</span><i></i><b>25 KM</b></li><li><span>Anti-age serum</span><i></i><b>25 KM</b></li></ul><h4>Posebni tretmani i paketi</h4><ul><li><span>Hydrafacial + LED maska</span><i></i><b>100 KM</b></li><li><span>Hidratantni tretman</span><i></i><b>50 KM</b></li><li><span>Anti-age tretman</span><i></i><b>60 KM</b></li><li><span>Tretman za akne + LED maska</span><i></i><b>60 KM</b></li><li><span>Hydrafacial anti-stres paket</span><i></i><b>90 KM</b></li><li><span>Tretman za hiperpigmentaciju</span><i></i><b>120 KM</b></li></ul><h4>Mini express</h4><ul><li><span>Express Hydrafacial</span><i></i><b>50 KM</b></li><li><span>Glow / Brightening tretman</span><i></i><b>60 KM</b></li><li><span>Hydrafacial tretman za okoloočno područje</span><i></i><b>40 KM</b></li></ul><h4>Paketi za ponovnu njegu</h4><ul><li><span>3 Hydrafacial osnovna tretmana</span><i></i><b>210 KM</b></li><li><span>3 Hydrafacial premium tretmana</span><i></i><b>280 KM</b></li><li><span>3 Hydrafacial luksuzna tretmana</span><i></i><b>400 KM</b></li><li><span>Luksuzni S&amp;L Hydrafacial paket</span><i></i><b>550 KM</b></li></ul></details><details class="grp" id="pletenice" open><summary><header><img src="img/pletenice.jpg" alt="Pletenice" width="72" height="72" loading="lazy"><div><h3>Pletenice</h3><span class="cnt">2 usluga</span></div><i class="chev"></i></header></summary><ul><li><span>Afro pletenice</span><i></i><b>300 KM</b></li><li><span>Dvije pletenice uz glavu</span><i></i><b>80 KM</b></li></ul></details></div>
+</div></section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.gal figure:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.sec>.wrap>h2{gap:18px}@media(max-width:520px){.sec>.wrap>h2::before,.sec>.wrap>h2::after{display:none}}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gal figure:first-child{grid-column:span 2;grid-row:auto}.gal figure:last-child{grid-column:span 2;aspect-ratio:2/1.3}.gal figcaption{font-size:16px;padding:22px 10px 8px}}
+.gal figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--pan)}
+.gal{perspective:900px}.gal figure{transition:transform .25s,box-shadow .3s;transform-style:preserve-3d}.gal figure:hover{box-shadow:0 0 0 1px var(--gold),0 18px 40px #000c}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(transparent,#000d);font:500 20px Cinzel,serif;color:#f6e3b4}
+</style>
+<section class="sec" id="galerija" style="background:var(--pan)"><div class="wrap">
+ <h2><span class="foil">Galerija</span></h2><p class="sub">Pogledajte šta radimo i javite se za svoj termin.</p>
+ <div class="gal">
+  <figure><img src="img/pletenice-velika.jpg" alt="Afro pletenice" loading="lazy"><figcaption>Pletenice</figcaption></figure>
+  <figure><img src="img/obrve.jpg" alt="Oblikovane obrve i trepavice" loading="lazy"><figcaption>Obrve i trepavice</figcaption></figure>
+  <figure><img src="img/smink.jpg" alt="Profesionalno šminkanje" loading="lazy"><figcaption>Šminkanje</figcaption></figure>
+  <figure><img src="img/lice.jpg" alt="Čišćenje lica" loading="lazy"><figcaption>Čišćenje lica</figcaption></figure>
+  <figure><img src="img/hydra.jpg" alt="Hydrafacial tretman" loading="lazy"><figcaption>Hydrafacial</figcaption></figure>
+  <figure><img src="img/nokti.jpg" alt="Njegovani nokti" loading="lazy"><figcaption>Manikura i nokti</figcaption></figure>
+ </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:28px;align-items:stretch}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px}
+.card h2{text-align:left;font-size:28px;margin-bottom:16px}
+.hrs{width:100%;border-collapse:collapse}.hrs td{padding:10px 0;border-bottom:1px solid var(--line)}.hrs td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hrs tr.now td{color:var(--gl);font-weight:600}
+.kon p{margin:0 0 12px}.kon .btn{margin:6px 8px 0 0}
+</style>
+<section class="sec" id="vrijeme"><div class="wrap two">
+ <div class="card"><h2>Radno vrijeme</h2>
+  <table class="hrs" id="hrs"><tbody>
+   <tr data-d="1"><td>Ponedjeljak</td><td>10:00 – 18:00</td></tr><tr data-d="2"><td>Utorak</td><td>10:00 – 18:00</td></tr><tr data-d="3"><td>Srijeda</td><td>10:00 – 18:00</td></tr><tr data-d="4"><td>Četvrtak</td><td>10:00 – 18:00</td></tr><tr data-d="5"><td>Petak</td><td>10:00 – 18:00</td></tr><tr data-d="6"><td>Subota</td><td>10:00 – 15:00</td></tr><tr data-d="0"><td>Nedjelja</td><td>Zatvoreno</td></tr>
+  </tbody></table>
+  <p style="color:var(--mut);margin:14px 0 0;font-size:15px">Termin rezervišite <a href="rezervacija.html">online</a>, telefonom, na Viber ili WhatsApp.</p></div>
+ <div class="card kon" id="kontakt"><h2>Kontakt</h2>
+  <p><b>Adresa</b><br>Maršala Tita 60, Mostar<br>Hercegovačko-neretvanski kanton</p>
+  <p><b>Telefon</b><br><a href="tel:+38763115505">063 115 505</a></p>
+  <div><a class="btn f" href="rezervacija.html">Rezerviši online</a><a class="btn" href="tel:+38763115505">Pozovite</a><a class="btn" href="https://wa.me/38763115505">WhatsApp</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Mar%C5%A1ala+Tita+60%2C+Mostar">Otvori na mapi</a></div>
+ </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:34px 0 40px;color:var(--mut);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer p{margin:2px 0}
+</style>
+<style>
+.bar{display:none}
+@media(max-width:700px){.bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:#0e0c0cf0;border-top:1px solid var(--line);backdrop-filter:blur(8px)}.bar .btn{min-height:46px}body{padding-bottom:76px}}
+</style>
+<div class="bar"><a class="btn f" href="rezervacija.html">Rezerviši</a><a class="btn" href="tel:+38763115505">Pozovite</a></div>
+<footer><div class="wrap">
+ <a class="logo" href="#pocetak"><img src="img/logo.jpg" alt="" width="44" height="44"><b>Beauty Salon S&amp;L</b></a>
+ <div><p>Maršala Tita 60, Mostar · 063 115 505</p><p>ID broj: 432924107006 · PDV je uključen u cijene.</p></div>
+ <p>© <span id="god">2026</span> Beauty Salon S&amp;L</p>
+</div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),H={0:null,1:[600,1080],2:[600,1080],3:[600,1080],4:[600,1080],5:[600,1080],6:[600,900]},hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const d=new Date(),wd=d.getDay(),now=d.getHours()*60+d.getMinutes(),h=H[wd];
+$('god').textContent=d.getFullYear();
+const G=[...document.querySelectorAll('details.grp')];if(matchMedia('(max-width:700px)').matches)G.forEach(x=>x.open=false);
+const openHash=()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS'){t.open=true;t.scrollIntoView()}};
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(openHash,0)));addEventListener('hashchange',openHash);
+document.querySelector(`#hrs tr[data-d="${wd}"]`)?.classList.add('now');
+let next='';for(let i=1;i<8&&!next;i++){const k=(wd+i)%7;if(H[k])next=(i===1?'sutra':['u nedjelju','u ponedjeljak','u utorak','u srijedu','u četvrtak','u petak','u subotu'][k])+' u '+hm(H[k][0])}
+$('today').textContent=h&&now>=h[0]&&now<h[1]?`Danas otvoreno do ${hm(h[1])} · Maršala Tita 60, Mostar`:h&&now<h[0]?`Danas otvaramo u ${hm(h[0])} · Maršala Tita 60, Mostar`:`Sada zatvoreno, otvaramo ${next} · Maršala Tita 60, Mostar`;
+const RMq=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer:fine)').matches;
+const pg=$('prog');addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;pg.style.width=(m>0?scrollY/m*100:0)+'%'},{passive:true});
+if(fine&&!RMq.matches){document.querySelectorAll('.gal figure').forEach(f=>{f.addEventListener('pointermove',e=>{const b=f.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;f.style.transform=`rotateY(${x*9}deg) rotateX(${-y*9}deg)`});f.addEventListener('pointerleave',()=>f.style.transform='')})}
+{const c=$('spark'),hero=c.parentElement,x=c.getContext('2d');let P=[],raf=0;
+ const fit=()=>{const k=Math.min(devicePixelRatio||1,2);c.width=hero.clientWidth*k;c.height=hero.clientHeight*k;x.setTransform(k,0,0,k,0,0)};c.style.cssText+=';position:absolute;inset:0;width:100%;height:100%';fit();const sparkRO=new ResizeObserver(fit);sparkRO.observe(hero);
+ const tick=()=>{x.clearRect(0,0,c.width,c.height);P=P.filter(p=>(p.l-=.018)>0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3);g.addColorStop(0,`rgba(255,240,190,${p.l})`);g.addColorStop(.35,`rgba(201,162,77,${p.l*.7})`);g.addColorStop(1,'rgba(201,162,77,0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*3,0,7);x.fill()}raf=P.length?requestAnimationFrame(tick):0};
+ if(fine&&!RMq.matches)hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();for(let i=0;i<2;i++)P.push({x:e.clientX-b.left+(Math.random()-.5)*8,y:e.clientY-b.top+(Math.random()-.5)*8,vx:(Math.random()-.5)*.8,vy:-Math.random()*.6,r:1+Math.random()*2.2,l:1});if(P.length>160)P.splice(0,P.length-160);if(!raf)raf=requestAnimationFrame(tick)})}
+{const cv=$('voda');let gl=null;try{gl=cv.getContext('webgl')}catch(_){}
+ if(!gl)cv.hidden=true;else{const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);return o},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 q;varying vec2 v;void main(){v=q*.5+.5;gl_Position=vec4(q,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec2 v;uniform sampler2D tx;uniform float t,tp;uniform vec2 pp;
+  void main(){vec2 c=v-.5;float d=length(c);vec2 u=v+normalize(c+1e-4)*sin(d*38.-t*2.2)*.0035;
+   vec2 dp=v-pp;float l=length(dp),a=t-tp;u+=normalize(dp+1e-4)*sin(l*55.-a*9.)*.014*exp(-a*1.4)*exp(-l*5.)*step(0.,a);
+   vec3 col=texture2D(tx,u).rgb;col+=vec3(.9,.75,.4)*pow(max(0.,sin(l*55.-a*9.)),8.)*.12*exp(-a*1.4)*exp(-l*5.)*step(0.,a);
+   float al=1.-smoothstep(.497,.5,d);gl_FragColor=vec4(col*al,al);}`));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))cv.hidden=true;else{gl.useProgram(pr);
+   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const ql=gl.getAttribLocation(pr,'q');gl.enableVertexAttribArray(ql);gl.vertexAttribPointer(ql,2,gl.FLOAT,false,0,0);
+   const ut=gl.getUniformLocation(pr,'t'),utp=gl.getUniformLocation(pr,'tp'),upp=gl.getUniformLocation(pr,'pp');let ok=false,vis=false,raf=0,tp=-99,pp=[.5,.5];
+   const im=new Image();im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);for(const n of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,n,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);ok=true;go()};im.onerror=()=>cv.hidden=true;im.src='img/hydra.jpg';
+   const paint=s=>{const z=Math.round(cv.clientWidth*Math.min(devicePixelRatio||1,2));if(!z||!ok)return;if(cv.width!==z)cv.width=cv.height=z;gl.viewport(0,0,z,z);gl.uniform1f(ut,s);gl.uniform1f(utp,tp);gl.uniform2f(upp,pp[0],pp[1]);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+   const loop=n=>{raf=0;if(!vis||document.hidden||RMq.matches)return paint(0);paint(n/1000);raf=requestAnimationFrame(loop)};
+   function go(){if(!raf)raf=requestAnimationFrame(loop)}
+   const vodaIO=new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()});vodaIO.observe(cv);
+   cv.parentElement.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect(),now=performance.now()/1000;if(now-tp<.35)return;tp=now;pp=[(e.clientX-b.left)/b.width,1-(e.clientY-b.top)/b.height]});
+   cv.parentElement.addEventListener('pointerdown',e=>{const b=cv.getBoundingClientRect();tp=performance.now()/1000;pp=[(e.clientX-b.left)/b.width,1-(e.clientY-b.top)/b.height]});
+   document.addEventListener('visibilitychange',go)}}}
+const cv=$('silk');let gl=null;try{gl=cv.getContext('webgl',{antialias:false})}catch(_){}
+if(gl){const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);return o},pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 q;void main(){gl_Position=vec4(q,0.,1.);}'));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision mediump float;uniform vec2 r;uniform float t;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+ float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+ void main(){vec2 uv=gl_FragCoord.xy/r.y;float q=fbm(uv*1.3+vec2(t*.035,-t*.02));float w=fbm(uv*2.+q*2.3+vec2(0.,t*.045));
+  float s=pow(sin((uv.x*.7+uv.y+w*1.8)*5.-t*.3)*.5+.5,8.);
+  vec3 base=vec3(.08,.07,.065),gold=vec3(.79,.63,.30);
+  vec3 c=mix(base,base*1.8+gold*.1,w)+gold*s*(.2+.55*w);
+  vec2 gp=gl_FragCoord.xy/7.;float rn=h(floor(gp));float tw=step(.982,rn)*pow(.5+.5*sin(t*1.7+rn*80.),14.);c+=vec3(1.,.88,.6)*tw*smoothstep(.4,0.,length(fract(gp)-.5))*(.6+w);
+  float vg=smoothstep(.95,.15,length((gl_FragCoord.xy/r-vec2(.5,.5))*vec2(r.x/r.y*.6,1.)));c*=.35+.65*vg;
+  gl_FragColor=vec4(c,1.);}`));
+ gl.linkProgram(pr);if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const ql=gl.getAttribLocation(pr,'q');gl.enableVertexAttribArray(ql);gl.vertexAttribPointer(ql,2,gl.FLOAT,false,0,0);
+  const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),RM=matchMedia('(prefers-reduced-motion: reduce)');let vis=true,last=0,raf=0;
+  const paint=s=>{const k=Math.min(1,900/Math.max(cv.clientWidth,1)),w=Math.round(cv.clientWidth*k),hh=Math.round(cv.clientHeight*k);if(!w||!hh)return;if(cv.width!==w||cv.height!==hh){cv.width=w;cv.height=hh}gl.viewport(0,0,w,hh);gl.uniform2f(ur,w,hh);gl.uniform1f(ut,s);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+  const loop=n=>{raf=0;if(!vis||document.hidden||RM.matches)return paint(30);if(n-last>40){last=n;paint(n/1000+30)}raf=requestAnimationFrame(loop)};
+  const go=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+  const silkIO=new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()});silkIO.observe(cv);const silkRO=new ResizeObserver(()=>paint(last/1000+30));silkRO.observe(cv);
+  document.addEventListener('visibilitychange',go);go()}}
+}</script></body></html>
