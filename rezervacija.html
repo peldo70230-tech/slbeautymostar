@@ -5,7 +5,7 @@
 <meta name="claude:search" content="Stranica za online rezervaciju termina u beauty salonu: izbor usluge po grupama, radnice, dana i slobodnog vremena, unos imena i telefona, zahtjev koji čeka potvrdu salona i pregled statusa vlastitog termina. Crno-zlatni stil. Online booking, appointment request form.">
 <meta name="description" content="Rezervišite termin u Beauty Salonu S&amp;L, Maršala Tita 60, Mostar: izaberite uslugu, dan i slobodno vrijeme.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="img/logo.jpg">
+<link rel="icon" href="img/logo.jpg?v=20261211b">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Figtree:wght@400;600&display=swap">
 <style>
 /* VOICE mirno, otmjeno, jasni koraci
@@ -70,7 +70,7 @@ textarea{min-height:80px;resize:vertical}
 .mt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.mt:first-of-type{border-top:0}.mt span{flex:1 1 200px}.mt small{color:var(--mut);display:block;font-size:14px}.mt .badge{margin:0;padding:4px 12px;font-size:14px}
 .spin{width:22px;height:22px;border:3px solid #c9a24d44;border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;display:inline-block;vertical-align:middle}@keyframes sp{to{transform:rotate(1turn)}}
 </style>
-<nav class="nav"><div class="in"><a class="logo" href="index.html"><img src="img/logo.jpg" alt=""><b>Beauty Salon S&amp;L</b></a><a class="back" href="index.html">Nazad na stranicu</a></div></nav>
+<nav class="nav"><div class="in"><a class="logo" href="index.html"><img src="img/logo.jpg?v=20261211b" alt=""><b>Beauty Salon S&amp;L</b></a><a class="back" href="index.html">Nazad na stranicu</a></div></nav>
 <main>
  <section id="forma">
   <h1>Rezervacija termina</h1>
@@ -112,7 +112,7 @@ function slobodna(k){const u=R.u,h=S.sati[par(k).getDay()];if(!u||!h)return[];co
  for(let t=h[0];t+u.m<=h[1];t+=15){if(k===n.k&&t<=n.m+30)continue;const W=R.w?[R.w]:S.radnice;if(W.some(w=>!Z.some(z=>z.d===k&&z.w===w&&t<z.t+z.m&&z.t<t+u.m)))o.push(t)}return o}
 function draw(){
  const C=grupe();if(!C.includes(G))G=C[0];
- $('grupe').innerHTML=C.map(k=>`<button type="button" data-k="${esc(k)}" aria-pressed="${k===G}"><img src="img/${IM[k]||'logo'}.jpg" alt="">${esc(k)}</button>`).join('');
+ $('grupe').innerHTML=C.map(k=>`<button type="button" data-k="${esc(k)}" aria-pressed="${k===G}"><img src="img/${IM[k]||'logo'}.jpg?v=20261211b" alt="">${esc(k)}</button>`).join('');
  const L=R.u?[R.u]:S.usluge.filter(u=>(u.k||'Ostalo')===G);
  $('usluge').innerHTML=L.map(u=>`<button type="button" class="pick" data-n="${esc(u.n)}" aria-pressed="${R.u?.n===u.n}"><span>${esc(u.n)}${R.u?'<br><small>Dodirnite za promjenu usluge</small>':''}</span><small>${esc(u.m)} min</small><b>${esc(u.c)} KM</b></button>`).join('');
  $('grupe').hidden=!!R.u;
