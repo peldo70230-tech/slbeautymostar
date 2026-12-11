@@ -201,7 +201,7 @@ let day=today(),mon=day.slice(0,8)+'01',R={u:null,w:'',d:today(),t:null,id:null}
 const exp=x=>x.stanje==='ceka'&&Date.now()-Date.parse(x.created_at||0)>864e5,live=()=>T.filter(x=>['zakazano','dosla','nije'].includes(x.stanje)||(x.stanje==='ceka'&&!exp(x))),ceka=()=>T.filter(x=>x.stanje==='ceka'&&!exp(x)).sort((a,b)=>(a.created_at||'').localeCompare(b.created_at||''));
 const msg=t=>{$('msg').hidden=!t;$('msg').textContent=t||''};
 const gr=u=>u?.k||'Ostalo',grupe=L=>[...new Set(L.map(gr))],svc=x=>S.usluge.find(u=>u.n===x.u),boj=u=>{const i=u?grupe(S.usluge).indexOf(gr(u)):-1;return BO[i<0?4:i%BO.length]},nrm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
-const IM={'Šminkanje':'smink','Manikura i nokti':'nokti','Pedikura':'nokti','Obrve i trepavice':'obrve','Čišćenje lica':'lice','Hydrafacial':'hydra','Pletenice':'pletenice'},src=k=>'../img/'+(IM[k]||'logo')+'.jpg';
+const IM={'Šminkanje':'smink','Manikura i nokti':'nokti','Pedikura':'pedikura','Obrve i trepavice':'obrve','Čišćenje lica':'lice','Hydrafacial':'hydra','Pletenice':'pletenice'},src=k=>'../img/'+(IM[k]||'logo')+'.jpg';
 const free=(w,k,t,m,id)=>!live().some(x=>x.id!==id&&x.w===w&&x.d===k&&t<x.t+x.m&&x.t<t+m);
 function slots(k){const u=R.u,h=S.sati[par(k).getDay()];if(!u||!h||k<today())return[];
  const o=[];for(let t=h[0];t+u.m<=h[1];t+=15){if(k===today()&&t<=nowM())continue;const w=(R.w?[R.w]:S.radnice).find(w=>free(w,k,t,u.m,R.id));if(w)o.push({t,w})}return o}
