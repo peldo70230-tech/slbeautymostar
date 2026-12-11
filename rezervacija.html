@@ -66,6 +66,8 @@ textarea{min-height:80px;resize:vertical}
 .b-ceka{background:#c9a24d26;color:var(--gl);border:1px solid var(--gold)}.b-ok{background:#2c5a3a55;color:var(--ok);border:1px solid #4f9a66}.b-no{background:#5a2c2c55;color:var(--bad);border:1px solid #9a4f4f}
 .dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;text-align:left;max-width:420px;margin:16px auto}.dl dt{color:var(--mut)}.dl dd{margin:0;font-weight:600}
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+#moji{background:var(--pan);border:1px solid var(--gold);border-radius:16px;padding:16px 18px;margin-bottom:18px}#moji h2{font-size:19px;margin-bottom:8px}
+.mt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.mt:first-of-type{border-top:0}.mt span{flex:1 1 200px}.mt small{color:var(--mut);display:block;font-size:14px}.mt .badge{margin:0;padding:4px 12px;font-size:14px}
 .spin{width:22px;height:22px;border:3px solid #c9a24d44;border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;display:inline-block;vertical-align:middle}@keyframes sp{to{transform:rotate(1turn)}}
 </style>
 <nav class="nav"><div class="in"><a class="logo" href="index.html"><img src="img/logo.jpg" alt=""><b>Beauty Salon S&amp;L</b></a><a class="back" href="index.html">Nazad na stranicu</a></div></nav>
@@ -73,6 +75,7 @@ textarea{min-height:80px;resize:vertical}
  <section id="forma">
   <h1>Rezervacija termina</h1>
   <p class="lead">Izaberite uslugu, dan i slobodno vrijeme. Salon potvrđuje svaki zahtjev, obično u toku radnog dana.</p>
+  <div id="moji" hidden></div>
   <p id="load" class="mut"><span class="spin"></span> Učitavam slobodne termine…</p>
   <div id="koraci" hidden>
    <div class="step" id="s1"><h2><i>1</i>Usluga</h2><div class="chips" id="grupe"></div><div class="list" id="usluge"></div></div>
@@ -151,7 +154,13 @@ async function status(tok,nov){$('forma').hidden=true;$('sum').hidden=true;$('st
   <p class="err" id="serr" style="margin-top:12px"></p><p class="mut" style="margin-top:16px">Beauty Salon S&amp;L · Maršala Tita 60, Mostar · <a href="tel:+38763115505">063 115 505</a></p>`;
   let sure=false;const ob=$('otk');if(ob)ob.onclick=async()=>{if(!sure){sure=true;ob.textContent='Sigurno otkaži?';return}ob.disabled=true;try{await api('rpc/otkazi_termin',{p_token:tok});status(tok)}catch(e){$('serr').textContent=e.message;ob.disabled=false}}}
  catch(e){st.innerHTML=`<h1>Nema veze</h1><p class="mut">${esc(e.message)}</p><div class="acts"><button class="btn f" onclick="location.reload()">Pokušaj ponovo</button></div>`}}
-(async()=>{const tok=new URLSearchParams(location.search).get('t');
+async function moji(){let L=[];try{L=JSON.parse(localStorage.getItem('sl_termini')||'[]')}catch(_){return}
+ if(!L.length)return;const n=now(),out=[],keep=[];
+ for(const tok of L){try{const r=await api('rpc/moj_termin',{p_token:tok});const x=r&&r[0];if(!x)continue;if(x.d>=plus(n.k,-1))keep.push(tok);if(x.d>=n.k)out.push({...x,tok})}catch(_){return}}
+ try{localStorage.setItem('sl_termini',JSON.stringify(keep))}catch(_){}
+ if(!out.length)return;out.sort((a,b)=>a.d.localeCompare(b.d)||a.t-b.t);
+ $('moji').innerHTML='<h2>Vaši termini</h2>'+out.map(x=>{const[c,l]=ST[x.stanje]||ST.ceka;return `<a class="mt" href="?t=${esc(x.tok)}"><span><b>${esc(x.u)}</b><small>${esc(dl(x.d))} u ${hm(x.t)}, kod ${esc(x.w)}</small></span><span class="badge ${c}">${esc(l)}</span></a>`}).join('');$('moji').hidden=false}
+(async()=>{const tok=new URLSearchParams(location.search).get('t');moji();
  if(tok&&/^[0-9a-f-]{36}$/i.test(tok))return status(tok);
  try{const [p]=await Promise.all([api('postavke?select=data&id=eq.1'),ucitajZauzeto()]);S=p[0].data;$('load').hidden=true;$('koraci').hidden=false;
   const q=new URLSearchParams(location.search).get('u');if(q){const u=S.usluge.find(x=>x.n===q);if(u){R.u=u;G=u.k}}draw()}
