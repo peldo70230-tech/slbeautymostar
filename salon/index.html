@@ -302,7 +302,7 @@ function zah(){const L=ceka();$('nbd').hidden=!L.length;$('nbd').textContent=L.l
  $('zah').hidden=!L.length;$('zah').innerHTML=`<h2>${L.length===1?'1 zahtjev čeka potvrdu':L.length+' zahtjeva čekaju potvrdu'}</h2>`+L.map(x=>`<button data-id="${esc(x.id)}"><span><b>${esc(x.ime)}</b>, ${esc(x.u)}</span><span>${esc(sd(x.d))} u ${hm(x.t)}, ${esc(x.w)}</span></button>`).join('')}
 const vid=()=>{try{return new Set(JSON.parse(localStorage.getItem('sl_vidjeno')||'[]'))}catch(_){return new Set()}};
 function otkz(){const V=vid(),L=T.filter(x=>x.stanje==='otkazano'&&x.otkazala&&x.d>=today()&&!V.has(x.id)).sort((a,b)=>a.d.localeCompare(b.d)||a.t-b.t);
- $('otkz').hidden=!L.length;$('otkz').innerHTML=`<h2>${L.length===1?'Klijentica je otkazala termin':'Klijentice su otkazale '+L.length+' termina'}</h2>`+L.map(x=>`<button data-id="${esc(x.id)}"><span><b>${esc(x.ime)}</b>, ${esc(x.u)}</span><span>${esc(sd(x.d))} u ${hm(x.t)}, ${esc(x.w)}</span></button>`).join('')+`<div class="row" style="margin-top:10px"><button data-a="vid" style="width:auto">U redu, vidjela sam</button></div>`}
+ $('otkz').hidden=!L.length;$('otkz').innerHTML=`<h2>${L.length===1?'Klijentica je otkazala termin':'Klijentice su otkazale '+L.length+' termina'}</h2>`+L.map(x=>`<button data-id="${esc(x.id)}"><span><b>${esc(x.ime)}</b>, ${esc(x.u)}</span><span>${esc(sd(x.d))} u ${hm(x.t)}, ${esc(x.w)}</span></button>`).join('')+`<div class="row" style="margin-top:10px"><button data-a="vid" style="width:auto">U redu, vidjela sam</button><button data-a="delall" class="err" style="width:auto">Izbriši otkazane</button></div>`}
 function draw(){const ad=S.adresa||'',tl=S.tel||'',hr='tel:'+tl.replace(/[^\d+]/g,'');
  $('nm').textContent=$('tnm').textContent=S.naziv;$('ia').textContent=ad;$('itl').textContent=$('ttl').textContent=tl;$('itl').href=$('ttl').href=hr;$('iid').textContent=S.idb||'';
  filt();zah();otkz();if(view==='kal')kal();if(view==='rez')rez();if(view==='kli')kli()}
@@ -329,7 +329,10 @@ $('rw').onclick=e=>{const b=e.target.closest('button');if(b){R.w=b.dataset.w;rez
 $('sl').onclick=e=>{const b=e.target.closest('button');if(b){R.t=+b.dataset.t;rez()}};
 $('q').oninput=kli;
 $('zah').onclick=e=>{const b=e.target.closest('button');if(b)det(b.dataset.id)};
-$('otkz').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='vid'){const V=vid();T.filter(x=>x.stanje==='otkazano'&&x.otkazala).forEach(x=>V.add(x.id));try{localStorage.setItem('sl_vidjeno',JSON.stringify([...V].slice(-300)))}catch(_){}otkz();return}det(b.dataset.id)};
+let sureAll=false;
+$('otkz').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.a==='delall'){if(!sureAll){sureAll=true;b.textContent='Sigurno izbrisati sve otkazane?';return}sureAll=false;const V=vid(),ids=T.filter(x=>x.stanje==='otkazano'&&x.otkazala&&x.d>=today()&&!V.has(x.id)).map(x=>x.id);if(!ids.length)return;b.disabled=true;
+  const{error}=await sb.from('termini').delete().in('id',ids);if(error){b.disabled=false;b.textContent='Nije izbrisano, pokušaj ponovo';return}T=T.filter(x=>!ids.includes(x.id));draw();return}if(b.dataset.a==='vid'){const V=vid();T.filter(x=>x.stanje==='otkazano'&&x.otkazala).forEach(x=>V.add(x.id));try{localStorage.setItem('sl_vidjeno',JSON.stringify([...V].slice(-300)))}catch(_){}otkz();return}det(b.dataset.id)};
 async function save(x){const{id,created_at,token,izvor,obavijesteno,...d}=x;const isOld=id&&T.some(y=>y.id===id);
  const q=isOld?sb.from('termini').update(d).eq('id',id).select().single():sb.from('termini').insert(d).select().single();
  const{data,error}=await q;if(error)throw error;const i=T.findIndex(y=>y.id===data.id);if(i<0)T.push(data);else T[i]=data;draw();return data}
@@ -342,12 +345,12 @@ $('f').onsubmit=async e=>{e.preventDefault();const er=t=>$('fe').textContent=t,i
  $('fs').disabled=true;try{const y=await save(x);day=y.d;mon=day.slice(0,8)+'01';go('kal');det(y.id,true)}catch(_){er('Termin nije sačuvan. Provjerite internet i pokušajte ponovo.')}$('fs').disabled=false};
 const wa=x=>{let n=String(x.tel||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='387'+n.slice(1);return n};
 const potvrda=x=>`Poštovana ${x.ime}, Vaš termin u salonu ${S.naziv} je potvrđen: ${dl(x.d)} u ${hm(x.t)}, ${x.u}. Adresa: ${(S.adresa||'').split(',').slice(0,2).join(',')}. Vidimo se!`;
-function det(id,nov){const x=T.find(y=>y.id===id);if(!x)return;const D=$('dlg');const cek=x.stanje==='ceka'&&!exp(x),n=wa(x);
+function det(id,nov){const x=T.find(y=>y.id===id);if(!x)return;const D=$('dlg');const cek=x.stanje==='ceka'&&!exp(x),n=wa(x),gotov=['otkazano','odbijeno'].includes(x.stanje)||(x.stanje==='ceka'&&exp(x));
  D.innerHTML=`<h2>${nov?'Termin je sačuvan':esc(x.ime)}</h2><p><b>${dl(x.d)}, ${hm(x.t)}–${hm(x.t+x.m)}</b></p><p>${nov?esc(x.ime)+', ':''}${esc(x.u)} kod ${esc(x.w)}, ${esc(km(x.c))}</p><p>Telefon: ${esc(x.tel)}</p>${x.nap?`<p class="mut">${esc(x.nap)}</p>`:''}
  ${cek?`<div class="zah" style="margin:14px 0"><b>Zahtjev s web stranice čeka potvrdu.</b><div class="row" style="margin-top:10px"><button class="pri" data-s="zakazano">Potvrdi termin</button><button data-a="odb" class="err">Odbij</button></div></div>`:''}
  ${x.stanje==='odbijeno'?'<p class="err">Zahtjev je odbijen.</p>':''}${x.stanje==='otkazano'?`<p class="err">${x.otkazala?'Klijentica je otkazala ovaj termin preko stranice.':'Termin je otkazan.'} Vrijeme je slobodno za druge.</p>`:''}<p class="mut">${x.izvor==='web'?'Rezervisano preko web stranice':''}</p>
- <div class="row" style="margin:16px 0" ${cek?'hidden':''}>${[['zakazano','Zakazano'],['dosla','Došla'],['nije','Nije došla']].map(s=>`<button data-s="${s[0]}" aria-pressed="${x.stanje===s[0]}">${s[1]}</button>`).join('')}</div>
- <div class="row"><button data-a="kop">Kopiraj podsjetnik</button><button data-a="izm">Izmijeni</button>${['otkazano','odbijeno'].includes(x.stanje)?'':'<button data-a="otk" class="err">Otkaži termin</button>'}</div><p class="err" id="de"></p><div class="row" style="margin-top:14px"><button class="pri" data-a="ok">Zatvori</button></div>`;
+ <div class="row" style="margin:16px 0" ${cek||gotov?'hidden':''}>${[['zakazano','Zakazano'],['dosla','Došla'],['nije','Nije došla']].map(s=>`<button data-s="${s[0]}" aria-pressed="${x.stanje===s[0]}">${s[1]}</button>`).join('')}</div>
+ <div class="row">${gotov?'<button data-a="del" class="err">Izbriši termin</button>':'<button data-a="kop">Kopiraj podsjetnik</button><button data-a="izm">Izmijeni</button><button data-a="otk" class="err">Otkaži termin</button>'}</div><p class="err" id="de"></p><div class="row" style="margin-top:14px"><button class="pri" data-a="ok">Zatvori</button></div>`;
  let sure=false;
  D.onclick=async e=>{const b=e.target.closest('button');if(e.target===D)return D.close();if(!b)return;const a=b.dataset.a;
   try{if(b.dataset.s){const y=await save({...x,stanje:b.dataset.s});if(cek&&b.dataset.s==='zakazano')return det(y.id);D.close()}
@@ -355,7 +358,8 @@ function det(id,nov){const x=T.find(y=>y.id===id);if(!x)return;const D=$('dlg');
   else if(a==='ok')D.close();
   else if(a==='kop'){try{await navigator.clipboard.writeText(poruka(x));b.textContent='Kopirano'}catch(_){$('de').textContent=poruka(x)}}
   else if(a==='izm'){D.close();nova({u:svc(x)||{n:x.u,m:x.m,c:x.c},w:x.w,d:x.d,t:x.t,id:x.id});$('fi').value=x.ime;$('ft').value=x.tel;$('fn').value=x.nap||''}
-  else if(a==='otk'){if(!sure){sure=true;b.textContent='Sigurno otkaži?'}else{await save({...x,stanje:'otkazano'});D.close()}}}
+  else if(a==='otk'){if(!sure){sure=true;b.textContent='Sigurno otkaži?'}else{await save({...x,stanje:'otkazano'});D.close()}}
+  else if(a==='del'){if(!sure){sure=true;b.textContent='Sigurno izbriši? Ne može se vratiti.'}else{const{error}=await sb.from('termini').delete().eq('id',x.id);if(error)throw error;T=T.filter(y=>y.id!==x.id);D.close();draw()}}}
   catch(_){$('de').textContent='Nije sačuvano. Provjerite internet i pokušajte ponovo.'}};
  if(!D.open)D.showModal()}
 $('pu').oninput=e=>{const{i,f}=e.target.dataset;P.usluge[i][f]=f==='n'?e.target.value:+e.target.value};
