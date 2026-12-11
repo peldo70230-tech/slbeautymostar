@@ -41,14 +41,14 @@ a{color:var(--gl)}:focus-visible{outline:3px solid var(--gold);outline-offset:3p
 .nav{position:sticky;top:0;z-index:10;background:#0e0c0ce6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}.logo img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px var(--gold)}.logo b{font:500 17px Cinzel,serif;color:var(--gl)}
-.links{display:flex;gap:4px;margin-left:auto}.links a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px}.links a:hover{color:var(--gl)}
+.links{display:flex;gap:4px;margin-left:auto}.links a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px}.links a:hover{color:var(--gl)}.sm{display:none}
 .nav .btn{min-height:44px;padding:8px 18px}
-@media(max-width:860px){.nav .wrap{flex-wrap:wrap;gap:0 12px;padding-block:6px}.logo b{font-size:15px}.links{order:3;width:100%;margin:0;overflow-x:auto;border-top:1px solid var(--line)}.links a{flex:none;padding:10px 10px}.nav .btn{margin-left:auto}}@media(max-width:560px){.lg{display:none}.links{justify-content:space-between}.links a{padding:10px 5px;font-size:15.5px}}
+@media(max-width:860px){.nav .wrap{flex-wrap:wrap;gap:0 12px;padding-block:6px}.logo b{font-size:15px}.links{order:3;width:100%;margin:0;overflow-x:auto;border-top:1px solid var(--line)}.links a{flex:none;padding:10px 10px}.nav .btn{margin-left:auto}}@media(max-width:560px){.lg{display:none}.sm{display:inline}.links{justify-content:space-between}.links a{padding:10px 5px;font-size:15.5px}}
 @media(max-width:420px){.hm{display:none}.logo img{width:38px;height:38px}}
 </style>
 <nav class="nav"><div class="wrap">
  <a class="logo" href="#pocetak"><img src="img/logo.jpg" alt="" width="44" height="44"><b>Beauty Salon S&amp;L</b></a>
- <div class="links"><a href="#usluge">Usluge<span class="lg"> i cijene</span></a><a href="#galerija">Galerija</a><a href="#vrijeme"><span class="lg">Radno </span>vrijeme</a><a href="#kontakt">Kontakt</a><a href="salon/" rel="nofollow">Osoblje</a></div>
+ <div class="links"><a href="#usluge">Usluge<span class="lg"> i cijene</span></a><a href="#galerija">Galerija</a><a href="#vrijeme"><span class="lg">Radno vrijeme</span><span class="sm">Vrijeme</span></a><a href="#kontakt">Kontakt</a><a href="salon/" rel="nofollow">Osoblje</a></div>
  <a class="btn f" href="rezervacija.html">Rezerviši<span class="hm"> termin</span></a>
 </div></nav>
 
